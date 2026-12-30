@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import Card, { CardActions } from "../components/Card";
-import CheckoutReplay from "../components/CheckoutReplay";
 import LessonScroll from "../components/LessonScroll";
 import PullRequestBlocks from "../components/PullRequestBlocks";
 import ShoppingChat from "../components/ShoppingChat";
 import SkillList from "../components/SkillList";
-import SkillSteps from "../components/SkillSteps";
 import StoreRow from "../components/StoreRow";
 import TopBar from "../components/TopBar";
 import * as links from "../content/links";
@@ -29,10 +27,6 @@ export default function Home() {
           <Learnctl />
         </section>
         <StoreRow />
-        <section className={styles.work} aria-label="More work">
-          <Checkout />
-          <Implement />
-        </section>
         <SkillList />
         <LessonScroll />
         <section className={`${styles.work} ${styles.lastWork}`} aria-label="Earlier work">
@@ -114,36 +108,6 @@ function Learnctl() {
   );
 }
 
-function Checkout() {
-  return (
-    <Card
-      className={styles.checkout}
-      title="A faster checkout"
-      href={links.CHECKOUT_SECTION}
-      text="At Swap, I cut the wait after “Go to checkout” from about seven seconds to one."
-    >
-      <CheckoutReplay />
-    </Card>
-  );
-}
-
-function Implement() {
-  return (
-    <Card
-      className={styles.implement}
-      title="/implement"
-      href={links.SKILLS}
-      text="A skill that takes Claude Code from a ticket to a checked pull request. One of seven I share."
-    >
-      <SkillSteps />
-      <p className={styles.gain}>At work, it took my first pushes that pass every check from 75% to 90%.</p>
-      <CardActions>
-        <a href={links.SKILLS}>All seven on GitHub</a>
-      </CardActions>
-    </Card>
-  );
-}
-
 function Trusstor() {
   return (
     <Card
@@ -190,8 +154,8 @@ function About() {
       </div>
       <div>
         <p>
-          At Swap Commerce I led a squad working on its Agentic Storefront: LLM chat, voice, virtual try-on, server-side
-          rendering and an Adyen checkout. At Trusstor I built a React app and its design system for live sensor data.
+          At Swap Commerce I led a squad working on its Agentic Storefront. At Trusstor I built a React app and its design
+          system for live sensor data.
         </p>
         <p className={styles.years}>
           Swap Commerce, 2024 to 2026. Trusstor, 2021 to 2024. Self-taught before that, with The Odin Project.

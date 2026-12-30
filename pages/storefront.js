@@ -1,6 +1,5 @@
 import Head from "next/head";
 import Card from "../components/Card";
-import CheckoutReplay from "../components/CheckoutReplay";
 import LiveStore from "../components/LiveStore";
 import NextProject from "../components/NextProject";
 import TopBar from "../components/TopBar";
@@ -61,15 +60,7 @@ export default function Storefront() {
           <StoreBlocks />
         </section>
 
-        <section className={styles.pair}>
-          <Card
-            id="checkout"
-            className={styles.checkout}
-            title="Checkout, seven times faster"
-            text="My part: I reworked how cart and checkout load. Feel the difference."
-          >
-            <CheckoutReplay />
-          </Card>
+        <section className={styles.feature}>
           <Card
             className={styles.tryOn}
             title="Try it on first"

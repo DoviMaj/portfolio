@@ -9,5 +9,4 @@ export const SKILLS = "https://github.com/DoviMaj/skills-that-ship";
 export const ODIN_PULL_REQUESTS =
   "https://github.com/search?q=author%3ADoviMaj+org%3ATheOdinProject+is%3Apr+is%3Amerged&type=pullrequests";
 export const STOREFRONT_PAGE = "/storefront";
-export const CHECKOUT_SECTION = "/storefront#checkout";
 export const TRUSSTOR_PAGE = "/trusstor";

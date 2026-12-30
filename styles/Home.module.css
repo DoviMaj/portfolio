@@ -87,29 +87,6 @@
   font-size: 16px;
 }
 
-.checkout {
-  --fill: #ffc629;
-  --on: #1c1603;
-  grid-column: span 5;
-}
-
-.implement {
-  --fill: #0d5a44;
-  --on: #fff;
-  --title-size: 76px;
-  --phone-title-size: 56px;
-  grid-column: span 7;
-}
-
-.gain {
-  max-width: 17em;
-  margin-top: 24px;
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-}
-
 .trusstor {
   --fill: #cfe0ea;
   --on: #101a20;
@@ -263,10 +240,6 @@
   .learnctlPicture {
     width: calc(100% + 32px);
     margin: 18px -16px 0;
-  }
-
-  .gain {
-    font-size: 22px;
   }
 
   .trusstor {

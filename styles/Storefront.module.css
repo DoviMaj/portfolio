@@ -94,21 +94,14 @@
   }
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.feature {
   padding: 112px 12px 0;
-}
-
-.checkout {
-  --fill: #ffc629;
-  --on: #1c1603;
 }
 
 .tryOn {
   --fill: #1c2140;
   --on: #fff;
+  --min-height: 560px;
   padding-right: 52%;
 }
 
@@ -120,18 +113,10 @@
 }
 
 @media (max-width: 1000px) {
-  .hero,
-  .pair {
-    grid-template-columns: 1fr;
-  }
-
   .hero {
+    grid-template-columns: 1fr;
     min-height: 0;
     gap: 32px;
-  }
-
-  .tryOn {
-    min-height: 460px;
   }
 }
 
@@ -178,8 +163,7 @@
     border-radius: 3px;
   }
 
-  .pair {
-    gap: 8px;
+  .feature {
     padding: 72px 8px 0;
   }
 
