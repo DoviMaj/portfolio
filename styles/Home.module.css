@@ -83,6 +83,10 @@
   margin: auto -32px;
 }
 
+.pictureNote {
+  font-size: 16px;
+}
+
 .checkout {
   --fill: #ffc629;
   --on: #1c1603;

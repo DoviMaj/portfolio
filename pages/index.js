@@ -105,6 +105,7 @@ function Learnctl() {
         src={learnctlPicture}
         alt="The system design path as a small city: the parts of finished lessons have colour, the others are white"
       />
+      <p className={styles.pictureNote}>The new look, still in design. The live site has the old one.</p>
       <CardActions>
         <a href={links.LEARNCTL}>Open learnctl</a>
         <a href={links.LEARNCTL_CODE}>Code</a>
