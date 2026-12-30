@@ -14,7 +14,7 @@ Then open http://localhost:3000.
 - `content/`: links, stores and the data of the Trusstor sample
 - `styles/`: one stylesheet per page or component
 
-Every page asks search engines to leave it out (`next.config.js`).
+Search engines may list every page.
 
 The clothing photos and the building site are CC0 photos from [StockSnap](https://stocksnap.io/). The fonts, Newsreader
 and Hanken Grotesk, are under the SIL Open Font License.
