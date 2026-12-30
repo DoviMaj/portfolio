@@ -82,14 +82,6 @@ export default function Home() {
                 height="34"
               ></Image>
             </a>
-            <a rel="noopener" href="https://wa.me/972587286168" target="_blank">
-              <Image
-                src="/whatsapp.svg"
-                alt="whatsapp icon"
-                width="34"
-                height="34"
-              ></Image>
-            </a>
           </div>
         </footer>
       </div>
