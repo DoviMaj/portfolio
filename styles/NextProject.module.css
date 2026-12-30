@@ -1,0 +1,38 @@
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 112px 12px 12px;
+  padding: 44px 32px;
+  background: #cfe2ff;
+  color: #0c1a3a;
+  text-decoration: none;
+}
+
+.next span {
+  font-family: var(--headline-font), Georgia, serif;
+  font-size: 60px;
+  font-weight: 420;
+  letter-spacing: -0.028em;
+}
+
+.next small {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.next:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .next {
+    margin: 72px 8px 8px;
+    padding: 28px 16px;
+  }
+
+  .next span {
+    font-size: 42px;
+  }
+}

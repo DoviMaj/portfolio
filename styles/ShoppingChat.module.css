@@ -1,0 +1,76 @@
+.chat {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 26px;
+  border-radius: 14px;
+  background: #fff;
+  color: #1d1416;
+}
+
+.chat p {
+  max-width: 25em;
+  padding: 4px 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.chat .question {
+  justify-self: end;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px;
+  background: #f1e8e6;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.items button {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  text-align: left;
+}
+
+.items img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+
+.items button:hover img {
+  outline-color: #d9c8c6;
+}
+
+.items button[aria-pressed="true"] img {
+  outline-color: #4b1a26;
+}
+
+@media (max-width: 760px) {
+  .chat {
+    padding: 18px 14px;
+  }
+
+  .chat p {
+    font-size: 17px;
+  }
+
+  .items {
+    gap: 8px;
+  }
+
+  .items button {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}

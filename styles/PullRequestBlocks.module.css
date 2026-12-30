@@ -1,0 +1,29 @@
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 7px;
+  margin: auto 0 14px;
+  padding-top: 30px;
+}
+
+.blocks i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 16px;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  background: var(--tone);
+}

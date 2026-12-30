@@ -1,0 +1,75 @@
+.sample {
+  margin: 0 12px;
+  padding: 32px;
+  background: #cfe0ea;
+  color: #101a20;
+}
+
+.sample h1 {
+  font-size: 104px;
+  line-height: 1;
+}
+
+.introduction {
+  max-width: 36em;
+  margin-top: 18px;
+  font-size: 20px;
+}
+
+.notice {
+  width: fit-content;
+  margin: 26px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #101a20;
+  color: #fff;
+  font-size: 17px;
+}
+
+.onPhone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 112px 12px 0;
+}
+
+.words {
+  --fill: #0b4f5e;
+  --on: #fff;
+}
+
+.words::after {
+  content: "";
+  position: absolute;
+  inset: 270px 0 0;
+  background: url(/images/building-site.webp) 60% 70% / cover;
+}
+
+.device {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: #e4ebef;
+}
+
+@media (max-width: 1000px) {
+  /* The sample above already has its phone layout here. */
+  .onPhone {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sample {
+    margin: 0 8px;
+    padding: 24px 16px;
+  }
+
+  .sample h1 {
+    font-size: 62px;
+  }
+
+  .introduction {
+    font-size: 18px;
+  }
+}

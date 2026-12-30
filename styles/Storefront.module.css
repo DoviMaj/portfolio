@@ -1,0 +1,188 @@
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: center;
+  min-height: 740px;
+  margin: 0 12px;
+  padding: 56px 32px;
+  background: #4b1a26;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 104px;
+  line-height: 0.95;
+}
+
+.hero p {
+  max-width: 25em;
+  margin-top: 22px;
+  font-size: 23px;
+}
+
+.story {
+  padding: 112px 32px 0;
+}
+
+.story h2 {
+  max-width: 14em;
+  font-size: 68px;
+  text-wrap: balance;
+}
+
+.story > p {
+  max-width: 32em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 21px;
+}
+
+.stores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.story .moreStores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  max-width: none;
+}
+
+.moreStores a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.blocks i {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--store-block);
+  animation: open 0.5s both;
+  animation-delay: calc(var(--index) * 30ms);
+}
+
+.blocks .early {
+  background: #ffc629;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 112px 12px 0;
+}
+
+.checkout {
+  --fill: #ffc629;
+  --on: #1c1603;
+}
+
+.tryOn {
+  --fill: #1c2140;
+  --on: #fff;
+  padding-right: 52%;
+}
+
+.tryOn::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: url(/images/floral.webp) center / cover;
+}
+
+@media (max-width: 1000px) {
+  .hero,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+    gap: 32px;
+  }
+
+  .tryOn {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    gap: 16px;
+    margin: 0 8px;
+    padding: 32px 16px;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+  }
+
+  .hero p {
+    font-size: 19px;
+  }
+
+  .story {
+    padding: 72px 20px 0;
+  }
+
+  .story h2 {
+    font-size: 45px;
+  }
+
+  .story > p {
+    font-size: 18px;
+  }
+
+  .stores {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .blocks {
+    grid-template-columns: repeat(13, 1fr);
+    gap: 5px;
+    margin-top: 30px;
+  }
+
+  .blocks i {
+    border-radius: 3px;
+  }
+
+  .pair {
+    gap: 8px;
+    padding: 72px 8px 0;
+  }
+
+  .tryOn {
+    padding-right: 16px;
+    padding-bottom: 380px;
+  }
+
+  .tryOn::after {
+    inset: auto 0 0;
+    height: 350px;
+  }
+}

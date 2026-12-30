@@ -1,0 +1,34 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 32px;
+  font-weight: 600;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}
+
+.bar .name {
+  margin-right: auto;
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    gap: 18px;
+    padding: 8px 20px;
+  }
+
+  .bar .wideOnly {
+    display: none;
+  }
+}
