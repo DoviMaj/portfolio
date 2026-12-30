@@ -1,0 +1,92 @@
+.section {
+  padding: 112px 0;
+  overflow: hidden;
+}
+
+.section h2,
+.section > p {
+  padding: 0 32px;
+}
+
+.section h2 {
+  font-size: 68px;
+}
+
+.section > p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 21px;
+}
+
+/* A row to swipe. Where the browser can tie it to scrolling, it moves by itself. */
+.window {
+  margin-top: 44px;
+  padding: 2px 32px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.row {
+  --gap: 24px;
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+}
+
+.row li {
+  width: min(680px, 80vw);
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .window {
+      overflow: visible;
+    }
+
+    .row {
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: contain 0% exit 30%;
+    }
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(100vw - 64px - 100%));
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  .section h2,
+  .section > p {
+    padding: 0 20px;
+  }
+
+  .section h2 {
+    font-size: 45px;
+  }
+
+  .section > p {
+    font-size: 18px;
+  }
+
+  .window {
+    margin-top: 28px;
+    padding: 2px 20px 0;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 20px;
+  }
+
+  .row {
+    --gap: 14px;
+  }
+
+  .row li {
+    scroll-snap-align: start;
+  }
+}

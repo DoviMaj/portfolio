@@ -1,0 +1,48 @@
+import Head from "next/head";
+import { useState } from "react";
+import Card from "../components/Card";
+import NextProject from "../components/NextProject";
+import SiteApp from "../components/SiteApp";
+import TopBar from "../components/TopBar";
+import { floors } from "../content/sampleSite";
+import styles from "../styles/Trusstor.module.css";
+
+const firstFloorShown = floors.find((floor) => floor.state === "stopped");
+
+export default function Trusstor() {
+  const [chosenFloor, setChosenFloor] = useState(firstFloorShown);
+
+  return (
+    <>
+      <Head>
+        <title>Trusstor, a sample design, Dovid Majowka</title>
+      </Head>
+      <TopBar />
+      <main>
+        <section className={styles.sample}>
+          <h1>Trusstor</h1>
+          <p className={styles.introduction}>
+            Sensors on a building site show where people and equipment are. From 2021 to 2024 I redesigned the platform,
+            built its design system from scratch and made it work on phones.
+          </p>
+          <p className={styles.notice}>
+            <b>This is a sample design</b>, made for this page. It isn’t Trusstor’s product, and the building and its
+            numbers are invented.
+          </p>
+          <SiteApp chosenFloor={chosenFloor} onChooseFloor={setChosenFloor} />
+        </section>
+        <section className={styles.onPhone}>
+          <Card
+            className={styles.words}
+            title="The same site, on a phone"
+            text="Pick a floor on either screen and the other one follows. On the phone, the floor you picked comes first and the building sits below it."
+          />
+          <div className={styles.device}>
+            <SiteApp isPhone chosenFloor={chosenFloor} onChooseFloor={setChosenFloor} />
+          </div>
+        </section>
+        <NextProject href="/" title="All work" note="Back to the start" />
+      </main>
+    </>
+  );
+}

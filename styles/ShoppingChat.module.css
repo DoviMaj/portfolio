@@ -1,0 +1,111 @@
+.chat {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 26px;
+  border-radius: 14px;
+  background: #fff;
+  color: #1d1416;
+}
+
+.chat p {
+  max-width: 25em;
+  padding: 4px 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.chat .question {
+  justify-self: end;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px;
+  background: #f1e8e6;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.items button {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  text-align: left;
+}
+
+.items img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+
+.items button:hover img {
+  outline-color: #d9c8c6;
+}
+
+.items button[aria-pressed="true"] img {
+  outline-color: #4b1a26;
+}
+
+@media (max-width: 760px) {
+  .chat {
+    padding: 18px 14px;
+  }
+
+  .chat p {
+    font-size: 17px;
+  }
+
+  .items {
+    gap: 8px;
+  }
+
+  .items button {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+
+/* The conversation takes place: the question, the answer, then the clothes one by one. */
+.chat[data-appear="waiting"] > p,
+.chat[data-appear="waiting"] button {
+  opacity: 0;
+}
+
+.chat[data-appear="shown"] > p,
+.chat[data-appear="shown"] button {
+  animation: reply 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 0.4s;
+}
+
+.chat[data-appear="shown"] > p + p {
+  animation-delay: 1.2s;
+}
+
+.chat[data-appear="shown"] button {
+  animation-delay: 1.6s;
+}
+
+.chat[data-appear="shown"] button:nth-child(2) {
+  animation-delay: 1.75s;
+}
+
+.chat[data-appear="shown"] button:nth-child(3) {
+  animation-delay: 1.9s;
+}
+
+@keyframes reply {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
