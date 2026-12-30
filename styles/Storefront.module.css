@@ -72,6 +72,13 @@
   aspect-ratio: 1;
   border-radius: 6px;
   background: var(--store-block);
+}
+
+.blocks[data-appear="waiting"] i {
+  opacity: 0;
+}
+
+.blocks[data-appear="shown"] i {
   animation: open 0.5s both;
   animation-delay: calc(var(--index) * 30ms);
 }

@@ -1,34 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import Card, { CardActions } from "../components/Card";
 import CheckoutReplay from "../components/CheckoutReplay";
+import LessonScroll from "../components/LessonScroll";
 import PullRequestBlocks from "../components/PullRequestBlocks";
 import ShoppingChat from "../components/ShoppingChat";
+import SkillList from "../components/SkillList";
 import SkillSteps from "../components/SkillSteps";
+import StoreRow from "../components/StoreRow";
 import TopBar from "../components/TopBar";
 import * as links from "../content/links";
-import learnctlPicture from "../public/images/learnctl-model.webp";
+import learnctlPicture from "../public/images/learnctl-path.webp";
 import tabrowPicture from "../public/images/tabrow.webp";
 import styles from "../styles/Home.module.css";
+
+const headline = "I make AI products for people who shop, learn and write code.";
 
 export default function Home() {
   return (
     <>
       <TopBar isHome />
       <main>
-        <h1 className={styles.headline}>I make AI products for people who shop, learn and write code.</h1>
+        <Headline />
         <section className={styles.work} aria-label="Work">
           <Tabrow />
           <Storefront />
           <Learnctl />
+        </section>
+        <StoreRow />
+        <section className={styles.work} aria-label="More work">
           <Checkout />
           <Implement />
+        </section>
+        <SkillList />
+        <LessonScroll />
+        <section className={`${styles.work} ${styles.lastWork}`} aria-label="Earlier work">
           <Trusstor />
           <OdinProject />
         </section>
         <About />
       </main>
     </>
+  );
+}
+
+function Headline() {
+  return (
+    <h1 className={styles.headline}>
+      {headline.split(" ").map((word, index) => (
+        <Fragment key={word}>
+          <span style={{ "--index": index }}>{word}</span>{" "}
+        </Fragment>
+      ))}
+    </h1>
   );
 }
 
@@ -59,7 +84,7 @@ function Storefront() {
       text="A shop assistant you can talk to, in 52 online stores. I led the team."
     >
       <ShoppingChat />
-      <p className={styles.hint}>An example with stock photos. The real stores are on the project page.</p>
+      <p className={styles.hint}>An example with stock photos. The real stores are just below.</p>
       <CardActions>
         <Link href={links.STOREFRONT_PAGE}>See the project and live stores</Link>
       </CardActions>
@@ -78,7 +103,7 @@ function Learnctl() {
       <Image
         className={styles.learnctlPicture}
         src={learnctlPicture}
-        alt="A learnctl lesson as a small model: jobs wait in a queue while three workers each take one"
+        alt="The system design path as a small city: the parts of finished lessons have colour, the others are white"
       />
       <CardActions>
         <a href={links.LEARNCTL}>Open learnctl</a>

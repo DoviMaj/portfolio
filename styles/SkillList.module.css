@@ -1,0 +1,93 @@
+.section {
+  padding: 112px 32px;
+}
+
+.section h2 {
+  font-size: 68px;
+}
+
+.section > p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 21px;
+}
+
+.section ul {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.section a {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, padding 0.25s;
+}
+
+.section a:hover,
+.section a:focus-visible {
+  padding: 20px 24px;
+  background: #0d5a44;
+  color: #fff;
+}
+
+.section b {
+  font-family: var(--headline-font), Georgia, serif;
+  font-size: 40px;
+  font-weight: 420;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+
+.section span {
+  font-size: 20px;
+}
+
+.section ul[data-appear="waiting"] li {
+  opacity: 0;
+}
+
+.section ul[data-appear="shown"] li {
+  animation: arrive 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--index) * 80ms);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 72px 20px;
+    overflow: hidden;
+  }
+
+  .section h2 {
+    font-size: 45px;
+  }
+
+  .section > p,
+  .section span {
+    font-size: 18px;
+  }
+
+  .section ul {
+    margin-top: 28px;
+  }
+
+  .section a {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .section b {
+    font-size: 32px;
+  }
+}

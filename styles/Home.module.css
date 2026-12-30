@@ -5,11 +5,28 @@
   text-wrap: balance;
 }
 
+.headline span {
+  display: inline-block;
+  animation: word 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--index) * 50ms);
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
 .work {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 12px;
   padding: 0 12px;
+}
+
+.lastWork {
+  margin-top: 12px;
 }
 
 .tabrow {
@@ -102,6 +119,32 @@
   position: absolute;
   inset: 0 0 0 38%;
   background: url(/images/building-site.webp) 60% bottom / cover;
+}
+
+/* The photo moves slowly inside its frame while the card passes. */
+@supports (animation-timeline: view()) {
+  .trusstor::after {
+    /* Taller than its frame at every width, so there is room to move and no edge shows. */
+    background-size: max(1010px, 105%) auto;
+    animation: pan linear both;
+    animation-timeline: view();
+  }
+
+  @media (max-width: 760px) {
+    .trusstor::after {
+      background-size: 620px auto;
+    }
+  }
+}
+
+@keyframes pan {
+  from {
+    background-position: 60% 10%;
+  }
+
+  to {
+    background-position: 60% 100%;
+  }
 }
 
 .odin {

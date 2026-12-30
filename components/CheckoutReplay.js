@@ -4,6 +4,7 @@ import { manorsStore } from "../content/storefront";
 import cartPicture from "../public/images/checkout-cart.webp";
 import formPicture from "../public/images/checkout-form.webp";
 import cardStyles from "../styles/Card.module.css";
+import useAppear from "./useAppear";
 import styles from "../styles/CheckoutReplay.module.css";
 
 // `now` was timed on the live store on 30 December 2026, from the click to the visible form.
@@ -14,6 +15,7 @@ export default function CheckoutReplay() {
   const [run, setRun] = useState(now);
   const [elapsedMs, setElapsedMs] = useState(now.waitMs);
   const frame = useRef(null);
+  const screen = useAppear(() => play(now));
   const isCheckoutOpen = elapsedMs >= run.waitMs;
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
@@ -32,7 +34,7 @@ export default function CheckoutReplay() {
 
   return (
     <div className={styles.replay}>
-      <div className={styles.screen}>
+      <div ref={screen} className={styles.screen}>
         <Image src={formPicture} alt="The checkout form of the live Manors store" />
         {/* Always there, so that it is loaded before the first replay. */}
         <Image src={cartPicture} alt="" style={{ visibility: isCheckoutOpen ? "hidden" : "visible" }} />

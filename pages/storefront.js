@@ -6,6 +6,7 @@ import NextProject from "../components/NextProject";
 import TopBar from "../components/TopBar";
 import { LEARNCTL } from "../content/links";
 import { manorsStore, moreStores, picturedStores, STORES_BEFORE_2026, STORES_NOW } from "../content/storefront";
+import useAppear from "../components/useAppear";
 import styles from "../styles/Storefront.module.css";
 
 export default function Storefront() {
@@ -82,10 +83,11 @@ export default function Storefront() {
 }
 
 function StoreBlocks() {
+  const blocks = useAppear();
   const label = `${STORES_NOW} stores, ${STORES_BEFORE_2026} of them from before 2026`;
 
   return (
-    <div className={styles.blocks} role="img" aria-label={label}>
+    <div ref={blocks} className={styles.blocks} role="img" aria-label={label}>
       {Array.from({ length: STORES_NOW }, (_, index) => (
         <i key={index} className={index < STORES_BEFORE_2026 ? styles.early : ""} style={{ "--index": index }} />
       ))}

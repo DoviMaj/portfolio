@@ -2,6 +2,7 @@
   --background: #fff;
   --ink: #14130f;
   --muted: #57544b;
+  --line: #d8d5cc;
   --store-block: #4b1a26;
   color-scheme: light;
 }
@@ -11,6 +12,7 @@
     --background: #121210;
     --ink: #f6f4ec;
     --muted: #bcb8ab;
+    --line: #3b3932;
     --store-block: #a04a5c;
     color-scheme: dark;
   }

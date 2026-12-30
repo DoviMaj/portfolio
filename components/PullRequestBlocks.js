@@ -1,3 +1,4 @@
+import useAppear from "./useAppear";
 import styles from "../styles/PullRequestBlocks.module.css";
 
 const groups = [
@@ -8,11 +9,13 @@ const groups = [
 const blocks = groups.flatMap((group) => Array(group.count).fill(group.tone));
 
 export default function PullRequestBlocks() {
+  const grid = useAppear();
+
   return (
     <>
-      <div className={styles.blocks} aria-hidden="true">
+      <div ref={grid} className={styles.blocks} aria-hidden="true">
         {blocks.map((tone, index) => (
-          <i key={index} style={{ "--tone": tone }} />
+          <i key={index} style={{ "--tone": tone, "--index": index }} />
         ))}
       </div>
       <p className={styles.key}>

@@ -1,0 +1,116 @@
+.section {
+  margin: 0 12px;
+  padding: 72px 32px 0;
+  background: #dbe8f1;
+  color: #0c1a3a;
+}
+
+.section h2 {
+  font-size: 68px;
+}
+
+.introduction {
+  max-width: 34em;
+  margin-top: 16px;
+  font-size: 21px;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 48px;
+}
+
+/* Stays in view while the sentences pass. */
+.model {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+}
+
+.model img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.model .current {
+  opacity: 1;
+}
+
+.lesson ol {
+  padding-top: 30vh;
+}
+
+.lesson li {
+  display: flex;
+  align-items: center;
+  min-height: 60vh;
+  color: #47597a;
+  font-family: var(--headline-font), Georgia, serif;
+  font-size: 44px;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  transition: color 0.35s;
+}
+
+/* Longer, so that the last picture stays until the section has passed. */
+.lesson li:last-child {
+  min-height: 85vh;
+}
+
+.lesson li.current {
+  color: #0c1a3a;
+}
+
+@media (max-width: 1000px) {
+  .lesson {
+    display: block;
+  }
+
+  .model {
+    z-index: 1;
+    height: 46vh;
+    margin: 24px -32px 0;
+    background: #dbe8f1;
+  }
+
+  .lesson ol {
+    padding-top: 8vh;
+  }
+
+  .lesson li {
+    min-height: 48vh;
+  }
+
+  .lesson li:last-child {
+    min-height: 40vh;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    margin: 0 8px;
+    padding: 40px 16px 0;
+  }
+
+  .section h2 {
+    font-size: 45px;
+  }
+
+  .introduction {
+    font-size: 18px;
+  }
+
+  .model {
+    margin: 16px -16px 0;
+  }
+
+  .lesson li {
+    font-size: 32px;
+  }
+}

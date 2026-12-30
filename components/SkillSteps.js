@@ -1,3 +1,4 @@
+import useAppear from "./useAppear";
 import styles from "../styles/SkillSteps.module.css";
 
 const steps = [
@@ -10,8 +11,10 @@ const steps = [
 ];
 
 export default function SkillSteps() {
+  const log = useAppear();
+
   return (
-    <div className={styles.log}>
+    <div ref={log} className={styles.log}>
       <p>
         <span>&gt;</span> /implement ABC-123
       </p>

@@ -19,6 +19,13 @@
 .log li {
   position: relative;
   padding-left: 30px;
+}
+
+.log[data-appear="waiting"] li {
+  opacity: 0;
+}
+
+.log[data-appear="shown"] li {
   animation: appear 0.4s both;
   animation-delay: calc(0.3s + var(--index) * 0.35s);
 }
