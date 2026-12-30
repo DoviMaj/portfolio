@@ -4,7 +4,7 @@ import CheckoutReplay from "../components/CheckoutReplay";
 import LiveStore from "../components/LiveStore";
 import NextProject from "../components/NextProject";
 import TopBar from "../components/TopBar";
-import { LEARNCTL } from "../content/links";
+import { LEARNCTL, SWAP_STOREFRONT } from "../content/links";
 import { manorsStore, moreStores, picturedStores, STORES_BEFORE_2026, STORES_NOW } from "../content/storefront";
 import useAppear from "../components/useAppear";
 import styles from "../styles/Storefront.module.css";
@@ -21,8 +21,8 @@ export default function Storefront() {
           <div>
             <h1>Agentic Storefront</h1>
             <p>
-              Shoppers say what they need in their own words. The store answers with the right clothes. I led the
-              engineers who built it at Swap Commerce.
+              A product of <a href={SWAP_STOREFRONT}>Swap Commerce</a>. Shoppers say what they need in their own words, and the
+              store answers with the right clothes. I led a squad of engineers working on it.
             </p>
           </div>
           <LiveStore
@@ -33,8 +33,8 @@ export default function Storefront() {
         </section>
 
         <section className={styles.story}>
-          <h2>Go and talk to one</h2>
-          <p>These stores are live. Ask for an outfit, or press Try On.</p>
+          <h2>Brands that use it</h2>
+          <p>Each store belongs to its brand and runs on Swap’s product. Ask for an outfit, or press Try On.</p>
           <ul className={styles.stores}>
             {picturedStores.map((store) => (
               <li key={store.name}>
@@ -55,8 +55,8 @@ export default function Storefront() {
         <section className={styles.story}>
           <h2>From 2 stores to 52 in one year</h2>
           <p>
-            Each block is a store. The two in yellow were live when 2026 began. Shoppers have had more than 610,000
-            conversations with them.
+            Swap’s product grew while I was a team lead there. Each block is a brand’s store, and the two in yellow were live
+            when 2026 began. Shoppers have had more than 610,000 conversations with them.
           </p>
           <StoreBlocks />
         </section>
@@ -66,14 +66,14 @@ export default function Storefront() {
             id="checkout"
             className={styles.checkout}
             title="Checkout, seven times faster"
-            text="I reworked how cart and checkout load. Feel the difference."
+            text="My part: I reworked how cart and checkout load. Feel the difference."
           >
             <CheckoutReplay />
           </Card>
           <Card
             className={styles.tryOn}
             title="Try it on first"
-            text="Shoppers see clothes on themselves before they buy. More than 63,000 try-ons so far."
+            text="In these stores, shoppers see clothes on themselves before they buy. More than 63,000 try-ons so far."
           />
         </section>
         <NextProject href={LEARNCTL} title="learnctl" note="Next project" />

@@ -15,7 +15,7 @@ import learnctlPicture from "../public/images/learnctl-path.webp";
 import tabrowPicture from "../public/images/tabrow.webp";
 import styles from "../styles/Home.module.css";
 
-const headline = "I make AI products for people who shop, learn and write code.";
+const headline = "I work on AI products for people who shop, learn and write code.";
 
 export default function Home() {
   return (
@@ -81,7 +81,7 @@ function Storefront() {
       className={styles.storefront}
       title="Agentic Storefront"
       href={links.STOREFRONT_PAGE}
-      text="A shop assistant you can talk to, in 52 online stores. I led the team."
+      text="Swap Commerce’s shopping assistant, live in 52 brands’ online stores. I led a squad of engineers on it."
     >
       <ShoppingChat />
       <p className={styles.hint}>An example with stock photos. The real stores are just below.</p>
@@ -120,7 +120,7 @@ function Checkout() {
       className={styles.checkout}
       title="A faster checkout"
       href={links.CHECKOUT_SECTION}
-      text="I cut the wait after “Go to checkout” from about seven seconds to one."
+      text="At Swap, I cut the wait after “Go to checkout” from about seven seconds to one."
     >
       <CheckoutReplay />
     </Card>
@@ -190,7 +190,7 @@ function About() {
       </div>
       <div>
         <p>
-          At Swap Commerce I was team lead on the Agentic Storefront: LLM chat, voice, virtual try-on, server-side
+          At Swap Commerce I led a squad working on its Agentic Storefront: LLM chat, voice, virtual try-on, server-side
           rendering and an Adyen checkout. At Trusstor I built a React app and its design system for live sensor data.
         </p>
         <p className={styles.years}>

@@ -7,8 +7,8 @@ const stores = [manorsStore, ...picturedStores];
 export default function StoreRow() {
   return (
     <section className={styles.section}>
-      <h2>Talk to a live one</h2>
-      <p>Four of the 52 stores. Each picture opens the real shop: ask it for an outfit.</p>
+      <h2>Brands that use it</h2>
+      <p>Four of the 52 stores that run on Swap’s Agentic Storefront. Each picture opens the brand’s own shop.</p>
       <div className={styles.window}>
         <ul className={styles.row}>
           {stores.map((store) => (

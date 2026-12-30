@@ -1,7 +1,7 @@
 import { Head, Html, Main, NextScript } from "next/document";
 
 const title = "Dovid Majowka, full-stack engineer";
-const description = "Tabrow, Agentic Storefront, learnctl and other work by Dovid Majowka.";
+const description = "Dovid Majowka’s work: Tabrow, learnctl, and Agentic Storefront at Swap Commerce.";
 
 export default function Document() {
   return (
