@@ -7,6 +7,7 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 44px;
+  white-space: nowrap;
   text-shadow:
     0 0 3px rgba(8, 28, 32, 0.9),
     0 1px 12px rgba(8, 28, 32, 0.9);
@@ -408,5 +409,36 @@
 
   .places {
     bottom: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    justify-content: flex-end;
+  }
+
+  .me {
+    display: none;
+  }
+
+  .card h2 {
+    font-size: 26px;
+  }
+
+  .tools li {
+    font-size: 14px;
+  }
+
+  .actions {
+    gap: 0 14px;
+  }
+
+  .actions .main {
+    padding: 0 20px;
+    font-size: 17px;
+  }
+
+  .actions a {
+    font-size: 15px;
   }
 }

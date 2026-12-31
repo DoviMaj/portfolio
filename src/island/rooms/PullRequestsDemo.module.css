@@ -57,4 +57,10 @@
     min-height: 50px;
     font-size: 18px;
   }
+
+  /* What to learn from it stays in sight above the picture. */
+  .groups,
+  .wall p {
+    order: -1;
+  }
 }

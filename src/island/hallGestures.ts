@@ -34,6 +34,8 @@ function canScrollItself(target: EventTarget | null, end: EventTarget | null, de
 export function createHallGestures(getIsland: () => Island | null, leave: () => void) {
   /** How far he has walked out so far. Null while there is still a hall in that direction. */
   let walkedOut: number | null = null;
+  /** The rest of the gesture that took him outside does nothing. */
+  let hasLeft = false;
   let isPanelScrolling = false;
   let lastWheelAt = -Infinity;
   let touch: { x: number; y: number; hasMoved: boolean } | null = null;
@@ -42,17 +44,19 @@ export function createHallGestures(getIsland: () => Island | null, leave: () => 
     const island = getIsland();
     if (!island || !distance) return;
     if (isNewGesture) {
+      hasLeft = false;
       const position = island.hallPosition();
       const isAtEnd = distance > 0 ? position >= LAST_HALL - AT_END : position <= AT_END;
       walkedOut = isAtEnd ? 0 : null;
     }
+    if (hasLeft) return;
     if (walkedOut === null) {
       island.nudgeHall(Math.max(-LONGEST_NUDGE, Math.min(LONGEST_NUDGE, distance)));
       return;
     }
     walkedOut += distance;
     if (Math.abs(walkedOut) <= WALKS_OUT_AFTER) return;
-    walkedOut = null;
+    hasLeft = true;
     leave();
   }
 

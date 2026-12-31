@@ -144,4 +144,10 @@
     min-height: 74px;
     font-size: 18px;
   }
+
+  /* What to learn from it stays in sight above the picture. */
+  .controls,
+  .explanation {
+    order: -1;
+  }
 }
