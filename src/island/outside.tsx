@@ -26,18 +26,25 @@ export function Header() {
   );
 }
 
-export function Welcome({ isTouch }: { isTouch: boolean }) {
+interface WelcomeProps {
+  isTouch: boolean;
+  /** A moving hint near the text, on how to get around. */
+  hint: ReactNode;
+}
+
+export function Welcome({ isTouch, hint }: WelcomeProps) {
   return (
     <section className={styles.welcome}>
       <h1>
         <span>I’m Dovid.</span> <span>I build AI products.</span>
       </h1>
-      <p>
-        Every building here is a project.{" "}
-        {isTouch
-          ? "Swipe up to walk between them, then tap one to go inside."
-          : "Scroll to walk between them, then click one to go inside."}
-      </p>
+      <div className={styles.guide}>
+        <p>
+          Every building here is a project. <strong>{isTouch ? "Swipe up" : "Scroll"}</strong> to walk between them, then{" "}
+          {isTouch ? "tap" : "click"} one to go inside.
+        </p>
+        {hint}
+      </div>
     </section>
   );
 }

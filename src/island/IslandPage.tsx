@@ -4,6 +4,7 @@ import startPortrait from "../images/island-portrait.webp";
 import { CONTACT_STOP, HIDDEN_THINGS, PROJECTS } from "./content/projects";
 import { createHallGestures } from "./hallGestures";
 import styles from "./IslandPage.module.css";
+import { SwipeHint, WheelHint } from "./MoveHint";
 import {
   BuildBubble,
   ContactCard,
@@ -25,6 +26,8 @@ import useWalkingKeys from "./useWalkingKeys";
 
 const OUTSIDE = 0;
 const SAME_SCROLL = 3;
+/** Scrolled this far, somebody needs no hint on how to get around any more. */
+const KNOWS_HOW_AFTER = 30;
 const LOOK_CLOSER_MS = 420;
 const MESSAGE_MS = { found: 5200, foundAll: 9000 };
 const COVER = { open: "circle(0% at 60% 55%)", closed: "circle(120% at 60% 55%)" };
@@ -39,6 +42,7 @@ interface IslandPageProps {
 
 export default function IslandPage({ onUnavailable }: IslandPageProps) {
   const [isReady, setIsReady] = useState(false);
+  const [knowsHow, setKnowsHow] = useState(false);
   const [currentStop, setCurrentStop] = useState(0);
   const [openProject, setOpenProject] = useState(OUTSIDE);
   const [hall, setHall] = useState(0);
@@ -58,6 +62,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
 
   const isTouch = useIsTouch();
   const isInside = openProject !== OUTSIDE;
+  const needsHint = isReady && !knowsHow && currentStop === 0;
   const scrollPlan = isTouch ? TOUCH_PLAN : MOUSE_PLAN;
 
   // ---- Between the scene and the page ----
@@ -205,6 +210,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
   function followScroll() {
     const page = scroller.current;
     if (!page || isInside) return;
+    if (page.scrollTop > KNOWS_HOW_AFTER) setKnowsHow(true);
     const isOwnWalk = followedTo.current !== null && Math.abs(page.scrollTop - followedTo.current) < SAME_SCROLL;
     followedTo.current = null;
     if (!isOwnWalk) walkToScroll();
@@ -283,7 +289,8 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
         <canvas ref={canvas} className={isReady ? styles.ready : ""} aria-hidden="true" />
         <main className={styles.outside} inert={isInside}>
           <Header />
-          {currentStop === 0 && <Welcome isTouch={isTouch} />}
+          {currentStop === 0 && <Welcome isTouch={isTouch} hint={needsHint && isTouch && <SwipeHint />} />}
+          {needsHint && !isTouch && <WheelHint />}
           <Signs onVisit={(stop) => island.current?.visit(stop)} />
           {PROJECTS.map((project, index) => (
             <ProjectCard

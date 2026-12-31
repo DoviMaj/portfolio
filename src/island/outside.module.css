@@ -46,6 +46,15 @@
   display: block;
 }
 
+.guide {
+  position: relative;
+  width: fit-content;
+}
+
+.guide strong {
+  font-weight: 800;
+}
+
 .welcome p {
   max-width: 400px;
   padding: 18px 22px;
