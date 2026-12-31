@@ -20,7 +20,7 @@ export interface Stage {
   /** Where the pointer is, from -1 to 1. */
   pointer: { x: number; y: number };
   prefersStill: () => boolean;
-  start: (drawFrame: (secondsSinceLast: number, seconds: number) => void) => void;
+  start: (drawFrame: (secondsSinceLast: number, seconds: number) => void, onReady: () => void) => void;
   /** Tidied up together with the stage. */
   signal: AbortSignal;
   stop: () => void;
@@ -35,6 +35,8 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
   } catch {
     return null;
   }
+  // The check makes the page wait for the graphics driver.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   renderer.shadowMap.enabled = true;
   // The other kind needs a comparison in the graphics chip. In Safari on the iPhone simulator that fails, and puts the
   // whole island in the shade.
@@ -63,9 +65,10 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
     pointer: { x: 0, y: 0 },
     prefersStill: () => stillness.matches,
     signal: cleanup.signal,
-    start(drawFrame) {
-      let previousMs = performance.now();
+    start(drawFrame, onReady) {
+      let previousMs = 0;
       let seconds = 0;
+      let isFirst = true;
       const tick = (nowMs: number) => {
         animation = requestAnimationFrame(tick);
         // After a pause, for example in another tab, the island goes on where it was.
@@ -75,8 +78,16 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
         fitToCanvas();
         drawFrame(secondsSinceLast, seconds);
         renderer.render(scene, camera);
+        if (isFirst) onReady();
+        isFirst = false;
       };
-      animation = requestAnimationFrame(tick);
+      const begin = () => {
+        if (cleanup.signal.aborted) return;
+        previousMs = performance.now();
+        animation = requestAnimationFrame(tick);
+      };
+      // The graphics driver prepares the materials in the background, so the page still answers meanwhile.
+      renderer.compileAsync(scene, camera).then(begin, begin);
     },
     stop() {
       cancelAnimationFrame(animation);

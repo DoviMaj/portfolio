@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import startLandscape from "../images/island-landscape.webp";
+import startPortrait from "../images/island-portrait.webp";
 import { CONTACT_STOP, HIDDEN_THINGS, PROJECTS } from "./content/projects";
 import { createHallGestures } from "./hallGestures";
 import styles from "./IslandPage.module.css";
@@ -148,6 +150,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
       const { createIsland } = await import("./scene/island");
       if (isGone) return;
       const created = createIsland(element, {
+        onReady: () => setIsReady(true),
         onStop: (stop, isScrolling) => showStop(stop, isScrolling),
         onEnter: (project) => enterFromScene(project),
         onHiddenFound: (thing, count) => setFound({ thing, count }),
@@ -161,7 +164,6 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
         return;
       }
       island.current = created;
-      setIsReady(true);
       goToScrolledStop();
     }
 
@@ -274,6 +276,10 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
       onScroll={followScroll}
     >
       <div ref={stage} className={styles.stage}>
+        <picture className={styles.firstPicture}>
+          <source media="(max-aspect-ratio: 1/1)" srcSet={startPortrait} />
+          <img src={startLandscape} alt="" fetchPriority="high" />
+        </picture>
         <canvas ref={canvas} className={isReady ? styles.ready : ""} aria-hidden="true" />
         <main className={styles.outside} inert={isInside}>
           <Header />

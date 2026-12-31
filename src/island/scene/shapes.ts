@@ -3,8 +3,10 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 
 export const FULL_TURN = Math.PI * 2;
 
-const ROUND_CORNER_SEGMENTS = 4;
 const DEFAULT_CORNER_SHARE = 0.16;
+/** Below this size nobody sees how round a corner is, and there are hundreds of them. */
+const SMALL_CORNER = 0.08;
+const CORNER_SEGMENTS = { small: 2, large: 4 };
 
 export type Point = readonly [number, number, number];
 export type FlatPoint = readonly [number, number];
@@ -40,9 +42,37 @@ export function addGroup(parent: THREE.Object3D, x = 0, y = 0, z = 0) {
   return group;
 }
 
+/** For each vertex of any rounded box: the corner it belongs to, and its direction from the middle of that corner. */
+interface RoundedCorners {
+  corners: Float32Array;
+  directions: Float32Array;
+}
+
+function roundedCorners(segments: number): RoundedCorners {
+  // In a box of 4 with corners of 1, the middle of each corner is at 1 or -1.
+  const model = new RoundedBoxGeometry(4, 4, 4, segments, 1);
+  const directions = Float32Array.from(model.getAttribute("normal").array);
+  const corners = Float32Array.from(model.getAttribute("position").array, (value, index) =>
+    Math.round(value - (directions[index] ?? 0)),
+  );
+  return { corners, directions };
+}
+
+const cornersBySegments = new Map<number, RoundedCorners>();
+
+/** The same as three's RoundedBoxGeometry, without texture coordinates and many times faster. */
 export function box(width: number, height: number, depth: number, corner?: number) {
-  const radius = corner ?? Math.min(width, height, depth) * DEFAULT_CORNER_SHARE;
-  return new RoundedBoxGeometry(width, height, depth, ROUND_CORNER_SEGMENTS, radius);
+  const smallest = Math.min(width, height, depth);
+  const radius = Math.min(corner ?? smallest * DEFAULT_CORNER_SHARE, smallest / 2);
+  const segments = radius < SMALL_CORNER ? CORNER_SEGMENTS.small : CORNER_SEGMENTS.large;
+  const { corners, directions } = cornersBySegments.get(segments) ?? roundedCorners(segments);
+  cornersBySegments.set(segments, { corners, directions });
+  const toCorner = [width / 2 - radius, height / 2 - radius, depth / 2 - radius];
+  const positions = corners.map((side, index) => side * (toCorner[index % 3] ?? 0) + (directions[index] ?? 0) * radius);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute("normal", new THREE.BufferAttribute(directions.slice(), 3));
+  return geometry;
 }
 
 export function sharpBox(width: number, height: number, depth: number) {

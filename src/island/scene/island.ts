@@ -260,7 +260,7 @@ export function createIsland(canvas: HTMLCanvasElement, events: IslandEvents): I
     focus.x = damp(focus.x, walker.place.x, isStill ? 60 : 5, secondsSinceLast);
     focus.y = damp(focus.y, walker.place.y, isStill ? 60 : 4, secondsSinceLast);
     // Beside him there is room for the card of the building, on a phone it goes below.
-    const x = focus.x - (isPortrait ? 0.5 : Math.min(3.1, aspect * 1.65));
+    const x = focus.x - (isPortrait ? 0.5 : Math.min(3.1, aspect * 1.94));
     const z = focus.y * 0.94 + 0.45;
     const isNearRiver = focus.x > RIVER.west - 2 && focus.x < RIVER.east + 2;
     riverView = damp(riverView, isNearRiver ? 1 : 0, 2.2, secondsSinceLast);
@@ -381,7 +381,7 @@ export function createIsland(canvas: HTMLCanvasElement, events: IslandEvents): I
   stage.start((secondsSinceLast, seconds) => {
     if (isInside) halls.update({ seconds, secondsSinceLast });
     else updateOutside(seconds, secondsSinceLast);
-  });
+  }, events.onReady);
 
   return {
     scrollTo(stop) {

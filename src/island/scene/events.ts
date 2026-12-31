@@ -15,6 +15,8 @@ export interface SignPlacement {
 
 /** What the scene tells the page around it. */
 export interface IslandEvents {
+  /** The first picture is on the canvas. */
+  onReady: () => void;
   onStop: (stop: number, isScrolling: boolean) => void;
   onEnter: (project: number) => void;
   onHiddenFound: (thing: number, foundCount: number) => void;

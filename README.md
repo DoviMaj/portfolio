@@ -20,5 +20,8 @@ npm run preview
 - `src/content/`: words, links, pictures and sample data
 - `src/styles/`: the stylesheets of the other pages
 
+While the island loads, the page shows a picture of its start: `src/images/island-portrait.webp` and
+`island-landscape.webp`. Take them again, without the text, when the start of the island changes.
+
 The clothing photos and the building site are CC0 photos from [StockSnap](https://stocksnap.io/). The fonts, Gabarito,
 Newsreader and Hanken Grotesk, are under the SIL Open Font License.

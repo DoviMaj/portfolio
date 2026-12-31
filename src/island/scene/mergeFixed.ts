@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 /** Marks something that moves by itself, so that mergeFixed leaves it alone. */
 export function keepApart<Item extends THREE.Object3D>(item: Item): Item {
@@ -25,30 +24,43 @@ function canMerge(item: THREE.Object3D): item is THREE.Mesh<THREE.BufferGeometry
   );
 }
 
-function turnTrianglesAround(geometry: THREE.BufferGeometry) {
-  for (const attribute of Object.values(geometry.attributes)) {
-    const second = new THREE.Vector3();
-    const third = new THREE.Vector3();
-    for (let corner = 0; corner < attribute.count; corner += 3) {
-      second.fromBufferAttribute(attribute, corner + 1);
-      third.fromBufferAttribute(attribute, corner + 2);
-      attribute.setXYZ(corner + 1, third.x, third.y, third.z);
-      attribute.setXYZ(corner + 2, second.x, second.y, second.z);
-    }
-  }
+/** How many corners of triangles a geometry draws. */
+function cornerCount({ geometry }: THREE.Mesh) {
+  return geometry.index?.count ?? geometry.getAttribute("position").count;
 }
 
-function bakedGeometry(mesh: THREE.Mesh, toRoot: THREE.Matrix4) {
-  const source = mesh.geometry;
-  const geometry = source.index ? source.toNonIndexed() : source.clone();
-  for (const name of Object.keys(geometry.attributes)) {
-    if (name !== "position" && name !== "normal") geometry.deleteAttribute(name);
+/** One geometry for all of them, each at its own place. */
+function joinGeometries(meshes: readonly THREE.Mesh[], toRoot: THREE.Matrix4) {
+  const total = meshes.reduce((sum, mesh) => sum + cornerCount(mesh), 0);
+  const positions = new Float32Array(total * 3);
+  const normals = new Float32Array(total * 3);
+  const placement = new THREE.Matrix4();
+  const turn = new THREE.Matrix3();
+  const vector = new THREE.Vector3();
+  let start = 0;
+
+  for (const mesh of meshes) {
+    const { index } = mesh.geometry;
+    const position = mesh.geometry.getAttribute("position");
+    const normal = mesh.geometry.getAttribute("normal");
+    const count = cornerCount(mesh);
+    placement.multiplyMatrices(toRoot, mesh.matrixWorld);
+    turn.getNormalMatrix(placement);
+    // A mirrored part would show its inside, so its triangles go the other way round.
+    const isMirrored = placement.determinant() < 0;
+    for (let corner = 0; corner < count; corner++) {
+      const source = isMirrored ? corner - (corner % 3) + (2 - (corner % 3)) : corner;
+      const vertex = index ? index.getX(source) : source;
+      const at = (start + corner) * 3;
+      vector.fromBufferAttribute(position, vertex).applyMatrix4(placement).toArray(positions, at);
+      vector.fromBufferAttribute(normal, vertex).applyNormalMatrix(turn).toArray(normals, at);
+    }
+    start += count;
   }
-  geometry.clearGroups();
-  const placement = new THREE.Matrix4().multiplyMatrices(toRoot, mesh.matrixWorld);
-  geometry.applyMatrix4(placement);
-  // A mirrored part would show its inside.
-  if (placement.determinant() < 0) turnTrianglesAround(geometry);
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
   return geometry;
 }
 
@@ -65,7 +77,9 @@ export function mergeFixed(root: THREE.Object3D) {
     if (item !== root && item.userData.isApart) return;
     if (canMerge(item)) {
       const look = lookOf(item);
-      meshesByLook.set(look, [...(meshesByLook.get(look) ?? []), item]);
+      const alike = meshesByLook.get(look);
+      if (alike) alike.push(item);
+      else meshesByLook.set(look, [item]);
     }
     item.children.forEach(collect);
   }
@@ -74,10 +88,7 @@ export function mergeFixed(root: THREE.Object3D) {
   for (const meshes of meshesByLook.values()) {
     const [first] = meshes;
     if (!first || meshes.length < 2) continue;
-    const merged = new THREE.Mesh(
-      mergeGeometries(meshes.map((mesh) => bakedGeometry(mesh, toRoot))),
-      first.material,
-    );
+    const merged = new THREE.Mesh(joinGeometries(meshes, toRoot), first.material);
     merged.castShadow = first.castShadow;
     merged.receiveShadow = first.receiveShadow;
     root.add(merged);

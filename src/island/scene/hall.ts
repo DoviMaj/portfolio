@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { swingLimbs } from "./figure";
 import type { Dovid } from "./dovid";
 import type { HeldKeys, IslandEvents } from "./events";
-import { addSideboard, addTrophy, createHurdle, createLogoBlock, INTERIORS, type TechLogo } from "./interiors";
+import { addSideboard, addTrophy, createHurdle, createLogoBlock, INTERIORS, type Interior, type TechLogo } from "./interiors";
 import { cream } from "./materials";
 import { keepApart, mergeFixed } from "./mergeFixed";
 import { clamp, damp } from "./motion";
@@ -61,15 +61,17 @@ export function createHalls(
   addSideboard(demoHall);
   addTrophy(hardHall);
   const hurdles = HURDLES.map((share) => ({ share, group: keepApart(createHurdle(hardHall)) }));
-  const interiors = new Map(
-    Object.entries(INTERIORS).map(([project, interior]) => {
-      const furniture = addGroup(halls, 1.5, 0, 0);
-      interior.furnish(furniture);
-      mergeFixed(furniture);
-      furniture.visible = false;
-      return [Number(project), { ...interior, furniture: keepApart(furniture) }];
-    }),
-  );
+  // A room is furnished the first time he enters it. Most visitors don't see them all, and the island opens sooner.
+  const furnitureOfProject = new Map<number, THREE.Group>();
+  function furnitureOf(project: number, interior: Interior) {
+    const existing = furnitureOfProject.get(project);
+    if (existing) return existing;
+    const furniture = keepApart(addGroup(halls, 1.5, 0, 0));
+    interior.furnish(furniture);
+    mergeFixed(furniture);
+    furnitureOfProject.set(project, furniture);
+    return furniture;
+  }
   for (const hall of [demoHall, techHall, hardHall]) mergeFixed(keepApart(hall));
 
   let blocks: THREE.Group[] = [];
@@ -222,7 +224,7 @@ export function createHalls(
     },
 
     open(project: number, logos: readonly TechLogo[]) {
-      const interior = interiors.get(project);
+      const interior = INTERIORS[project];
       if (!interior) throw new RangeError(`No interior for project ${project}`);
       for (const block of blocks) {
         block.removeFromParent();
@@ -233,7 +235,8 @@ export function createHalls(
         techHall.add(block);
         return block;
       });
-      for (const { furniture } of interiors.values()) furniture.visible = furniture === interior.furniture;
+      const furniture = furnitureOf(project, interior);
+      for (const other of furnitureOfProject.values()) other.visible = other === furniture;
       wall.color.set(interior.wall);
       floor.color.set(interior.floor);
       rug.color.set(interior.rug);
