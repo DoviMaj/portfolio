@@ -241,7 +241,10 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
   }, [scrollPlan]);
 
   useWalkingKeys({
-    hold: (direction, isHeld) => island.current?.hold(direction, isHeld),
+    hold(direction, isHeld) {
+      if (isHeld) setKnowsHow(true);
+      island.current?.hold(direction, isHeld);
+    },
     onEscape: () => void leave(),
   });
 

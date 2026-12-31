@@ -21,10 +21,20 @@ export function WheelHint() {
         <rect x="2" y="2" width="30" height="50" rx="15" />
         <path className={styles.turning} d="M17 13V20" />
       </svg>
-      Scroll to walk
-      <svg className={styles.arrow} width="20" height="24" viewBox="0 0 20 24">
-        <path d="M10 2V21M3 14L10 21L17 14" />
-      </svg>
+      Scroll to walk, or press
+      <span className={styles.keys}>
+        <Key arrow="M16 6L9 13L16 20" />
+        <Key arrow="M10 6L17 13L10 20" isPressed />
+      </span>
     </div>
+  );
+}
+
+function Key({ arrow, isPressed = false }: { arrow: string; isPressed?: boolean }) {
+  return (
+    <svg className={isPressed ? styles.pressed : ""} width="44" height="44" viewBox="-9 -9 44 44">
+      <rect x="-7" y="-7" width="40" height="40" rx="9" />
+      <path d={arrow} />
+    </svg>
   );
 }
