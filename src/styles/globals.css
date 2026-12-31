@@ -1,3 +1,6 @@
+/* Styles outside these layers always win over them, in whatever order the files load. */
+@layer base, components;
+
 @font-face {
   font-family: "Newsreader";
   src: url("../fonts/newsreader.woff2") format("woff2");
@@ -34,76 +37,78 @@
   }
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--ink);
-  font: 18px/1.45 var(--text-font), system-ui, sans-serif;
-}
-
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-figure {
-  margin: 0;
-  padding: 0;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-h1,
-h2 {
-  font-family: var(--headline-font), Georgia, serif;
-  font-weight: 420;
-  letter-spacing: -0.028em;
-  line-height: 1.05;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 4px;
-}
-
-button {
-  font: inherit;
-  font-weight: 600;
-  color: inherit;
-  cursor: pointer;
-}
-
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-
-@media (max-width: 760px) {
-  body {
-    font-size: 17px;
+@layer base {
+  * {
+    box-sizing: border-box;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font: 18px/1.45 var(--text-font), system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--headline-font), Georgia, serif;
+    font-weight: 420;
+    letter-spacing: -0.028em;
+    line-height: 1.05;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 4px;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
