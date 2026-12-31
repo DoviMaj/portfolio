@@ -189,7 +189,7 @@
     display: flex;
   }
 
-  .tabrow h2 {
+  .tabrow > :first-child {
     align-self: start;
   }
 

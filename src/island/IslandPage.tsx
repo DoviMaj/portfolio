@@ -191,6 +191,12 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
     return () => clearTimeout(timer);
   }, [found]);
 
+  // So that the picture is there when somebody goes inside.
+  useEffect(() => {
+    const screenshot = PROJECTS[currentStop - 1]?.screenshot;
+    if (isReady && screenshot) new Image().src = screenshot.picture.url;
+  }, [currentStop, isReady]);
+
   // On a phone the row of places is wider than the screen: keep the current one in it.
   useEffect(() => {
     const row = places.current;
