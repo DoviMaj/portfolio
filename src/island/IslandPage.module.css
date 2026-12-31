@@ -1,0 +1,123 @@
+@font-face {
+  font-family: "Gabarito";
+  src: url("../fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+.scroller {
+  --island-font: "Gabarito", "Hanken Grotesk", system-ui, sans-serif;
+  --paper: #fff6df;
+  --deep: #17322f;
+  --sun: #ffd36b;
+  --brick: #b0321c;
+  --water: #123b3f;
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior: none;
+  background: var(--water);
+  color: var(--paper);
+  font-family: var(--island-font);
+  color-scheme: light;
+  outline: none;
+}
+
+/* Safari on the iPhone colours its bars like the page behind them. */
+:global(body):has(.scroller) {
+  background: #123b3f;
+}
+
+/* Inside a building the same gestures walk along the halls. */
+.inside {
+  overflow: hidden;
+}
+
+.scroller button {
+  cursor: pointer;
+}
+
+.scroller :is(h1, h2, h3, h4) {
+  font-family: inherit;
+}
+
+.scroller :is(button, a):focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* A picture of the start, until the island itself is there. */
+.firstPicture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage canvas.ready {
+  opacity: 1;
+}
+
+.outside {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The scene can put a white sail or a cloud behind the links at the top. */
+.outside::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140px;
+  background: linear-gradient(
+    rgba(8, 28, 32, 0.5),
+    rgba(8, 28, 32, 0.38) 35%,
+    rgba(8, 28, 32, 0.12) 70%,
+    transparent
+  );
+}
+
+.outside[inert] {
+  visibility: hidden;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: #0d2c2f;
+  clip-path: circle(0% at 60% 55%);
+  pointer-events: none;
+}
+
+.length {
+  height: calc(var(--page-screens) * 100dvh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas {
+    transition: none;
+  }
+}

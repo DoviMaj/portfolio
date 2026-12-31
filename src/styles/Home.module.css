@@ -1,0 +1,264 @@
+.headline {
+  padding: 52px 32px 60px;
+  font-size: clamp(66px, 6.3vw, 100px);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.headline span {
+  display: inline-block;
+  animation: word 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--index) * 50ms);
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  padding: 0 12px;
+}
+
+.lastWork {
+  margin-top: 12px;
+}
+
+.tabrow {
+  --fill: #141b33;
+  --on: #fff;
+  --title-size: 76px;
+  --phone-title-size: 50px;
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 40px;
+  padding-bottom: 0;
+}
+
+.tabrow > :first-child {
+  align-self: end;
+}
+
+.tabrowPicture {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  margin-right: -32px;
+  overflow: hidden;
+  border: 1px solid #3a4573;
+  border-width: 1px 0 0 1px;
+  border-radius: 14px 0 0;
+}
+
+.storefront {
+  --fill: #4b1a26;
+  --on: #fff;
+  --min-height: 760px;
+  grid-column: span 7;
+}
+
+.hint {
+  margin-top: 12px;
+  color: #e6d3d3;
+  font-size: 16px;
+}
+
+.learnctl {
+  --fill: #dbe8f1;
+  --on: #0c1a3a;
+  --min-height: 760px;
+  grid-column: span 5;
+}
+
+/* Runs to the edges of the card: the picture has the card's colour. */
+.learnctlPicture {
+  width: calc(100% + 64px);
+  max-width: none;
+  margin: auto -32px;
+}
+
+.pictureNote {
+  font-size: 16px;
+}
+
+.trusstor {
+  --fill: #cfe0ea;
+  --on: #101a20;
+  --min-height: 560px;
+  grid-column: span 8;
+  padding-right: 66%;
+}
+
+.trusstor::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 38%;
+  background: url(../images/building-site.webp) 60% bottom / cover;
+}
+
+/* The photo moves slowly inside its frame while the card passes. */
+@supports (animation-timeline: view()) {
+  .trusstor::after {
+    /* Taller than its frame at every width, so there is room to move and no edge shows. */
+    background-size: max(1010px, 105%) auto;
+    animation: pan linear both;
+    animation-timeline: view();
+  }
+
+  @media (max-width: 760px) {
+    .trusstor::after {
+      background-size: 620px auto;
+    }
+  }
+}
+
+@keyframes pan {
+  from {
+    background-position: 60% 10%;
+  }
+
+  to {
+    background-position: 60% 100%;
+  }
+}
+
+.odin {
+  --fill: #1b1a17;
+  --on: #fff;
+  --min-height: 560px;
+  grid-column: span 4;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 80px;
+  align-items: start;
+  padding: 112px 32px 120px;
+  font-size: 20px;
+}
+
+.about h2 {
+  font-size: 58px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 32px;
+  font-weight: 600;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+}
+
+.contact .email {
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--background);
+  text-decoration: none;
+}
+
+.contact .email:hover {
+  text-decoration: underline;
+}
+
+.years {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .work > * {
+    grid-column: span 12;
+  }
+
+  .tabrow {
+    display: flex;
+  }
+
+  .tabrow > :first-child {
+    align-self: start;
+  }
+
+  .tabrowPicture {
+    margin-top: 24px;
+  }
+
+  .storefront,
+  .learnctl {
+    --min-height: 0;
+  }
+
+  .learnctlPicture {
+    margin: 18px -32px 0;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .headline {
+    padding: 28px 20px 34px;
+    font-size: 49px;
+    line-height: 1.05;
+  }
+
+  .work {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .tabrow {
+    padding-bottom: 0;
+  }
+
+  .tabrowPicture {
+    margin: 24px -16px 0 0;
+  }
+
+  .tabrowPicture img {
+    width: 210%;
+    max-width: none;
+  }
+
+  .learnctlPicture {
+    width: calc(100% + 32px);
+    margin: 18px -16px 0;
+  }
+
+  .trusstor {
+    padding-right: 16px;
+    padding-bottom: 370px;
+    background: #d6e6ee;
+  }
+
+  .trusstor::after {
+    inset: auto 0 0;
+    height: 340px;
+  }
+
+  .about {
+    padding: 72px 20px 80px;
+    font-size: 18px;
+  }
+
+  .about h2 {
+    font-size: 42px;
+  }
+}

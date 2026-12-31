@@ -1,0 +1,112 @@
+/* In a layer, so that a page can change its cards. The build may load this file after the styles of the page. */
+@layer components {
+  /* A page sets --fill, --on and --min-height for each card. */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--min-height, 0);
+    padding: 32px;
+    overflow: hidden;
+    background: var(--fill);
+    color: var(--on);
+  }
+
+  /* The content rises; the coloured surface stays, so the page never looks empty. */
+  .card[data-appear="waiting"] > * {
+    opacity: 0;
+  }
+
+  .card[data-appear="shown"] > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .card[data-appear="shown"] > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .card[data-appear="shown"] > :nth-child(n + 3) {
+    animation-delay: 0.16s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+
+  .card h2 {
+    font-size: var(--title-size, 52px);
+  }
+
+  .text {
+    max-width: 25em;
+    margin-top: 8px;
+    font-size: 20px;
+    text-wrap: pretty;
+  }
+
+  .linked h2 a {
+    text-decoration: none;
+  }
+
+  /* Stretches the title's link over the whole card. */
+  .linked h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .linked:hover h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+  }
+
+  .linked h2 a:focus-visible {
+    outline: none;
+  }
+
+  .linked h2 a:focus-visible::after {
+    outline: 4px solid currentColor;
+    outline-offset: -10px;
+  }
+
+  .onTop {
+    position: relative;
+    z-index: 2;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 20px;
+    font-weight: 600;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 760px) {
+    .card {
+      min-height: 0;
+      padding: 24px 16px;
+    }
+
+    .card h2 {
+      font-size: var(--phone-title-size, 42px);
+    }
+
+    .text {
+      font-size: 18px;
+    }
+  }
+}
