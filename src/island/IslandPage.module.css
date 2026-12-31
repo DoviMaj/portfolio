@@ -25,6 +25,11 @@
   outline: none;
 }
 
+/* Safari on the iPhone colours its bars like the page behind them. */
+:global(body):has(.scroller) {
+  background: #123b3f;
+}
+
 /* Inside a building the same gestures walk along the halls. */
 .inside {
   overflow: hidden;

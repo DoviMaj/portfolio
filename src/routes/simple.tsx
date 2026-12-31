@@ -59,7 +59,7 @@ function Tabrow() {
       className={styles.tabrow}
       title="Tabrow"
       href={links.TABROW}
-      text="One inbox for Claude Code, Codex, OpenCode and Antigravity, on Mac and iPhone. When an agent gets stuck, it comes to you."
+      text="One inbox for Claude Code, Codex, OpenCode and Antigravity, on your Mac, with iPhone coming soon. When an agent gets stuck, it comes to you."
     >
       <CardActions>
         <a href={links.TABROW}>Visit tabrow.dev</a>

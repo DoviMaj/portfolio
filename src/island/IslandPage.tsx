@@ -15,26 +15,17 @@ import {
 } from "./outside";
 import { createOverlay, type Overlay } from "./overlay";
 import Room from "./rooms/Room";
-import type { Direction, IslandEvents } from "./scene/events";
+import type { IslandEvents } from "./scene/events";
 import type { Island } from "./scene/island";
 import { MOUSE_PLAN, scrollTopOf, stopAtScroll, TOUCH_PLAN } from "./scrollPlan";
+import useIsTouch from "./useIsTouch";
+import useWalkingKeys from "./useWalkingKeys";
 
 const OUTSIDE = 0;
 const SAME_SCROLL = 3;
 const LOOK_CLOSER_MS = 420;
 const MESSAGE_MS = { found: 5200, foundAll: 9000 };
 const COVER = { open: "circle(0% at 60% 55%)", closed: "circle(120% at 60% 55%)" };
-
-const KEYS: Partial<Record<string, Direction>> = {
-  ArrowLeft: "left",
-  ArrowRight: "right",
-  ArrowUp: "up",
-  ArrowDown: "down",
-  a: "left",
-  d: "right",
-  w: "up",
-  s: "down",
-};
 
 const prefersStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -46,7 +37,6 @@ interface IslandPageProps {
 
 export default function IslandPage({ onUnavailable }: IslandPageProps) {
   const [isReady, setIsReady] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
   const [currentStop, setCurrentStop] = useState(0);
   const [openProject, setOpenProject] = useState(OUTSIDE);
   const [hall, setHall] = useState(0);
@@ -64,6 +54,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
   /** Where the page was scrolled to because he walked there himself. That scroll must not move him again. */
   const followedTo = useRef<number | null>(null);
 
+  const isTouch = useIsTouch();
   const isInside = openProject !== OUTSIDE;
   const scrollPlan = isTouch ? TOUCH_PLAN : MOUSE_PLAN;
 
@@ -187,14 +178,6 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
   }, []);
 
   useEffect(() => {
-    const touch = matchMedia("(pointer: coarse)");
-    const update = () => setIsTouch(touch.matches);
-    update();
-    touch.addEventListener("change", update);
-    return () => touch.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
     if (!found) return undefined;
     const isLast = found.count === HIDDEN_THINGS.length;
     const timer = setTimeout(() => setFound(null), isLast ? MESSAGE_MS.foundAll : MESSAGE_MS.found);
@@ -249,31 +232,10 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
     return () => observer.disconnect();
   }, [scrollPlan]);
 
-  const pressKey = useEffectEvent((event: KeyboardEvent, isHeld: boolean) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (isHeld && isInside && event.key === "Escape") {
-      void leave();
-      return;
-    }
-    // With Shift or Caps Lock, "w" is "W".
-    const direction = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
-    if (!direction || !island.current) return;
-    event.preventDefault();
-    island.current.hold(direction, isHeld);
+  useWalkingKeys({
+    hold: (direction, isHeld) => island.current?.hold(direction, isHeld),
+    onEscape: () => void leave(),
   });
-
-  const releaseKeys = useEffectEvent(() => {
-    for (const direction of ["left", "right", "up", "down"] as const) island.current?.hold(direction, false);
-  });
-
-  useEffect(() => {
-    const listeners = new AbortController();
-    const { signal } = listeners;
-    window.addEventListener("keydown", (event) => pressKey(event, true), { signal });
-    window.addEventListener("keyup", (event) => pressKey(event, false), { signal });
-    window.addEventListener("blur", () => releaseKeys(), { signal });
-    return () => listeners.abort();
-  }, []);
 
   const leaveByGesture = useEffectEvent(() => void leave());
 
