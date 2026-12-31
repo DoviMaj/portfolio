@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
+import Photo from "../../components/Photo";
 import ToolLogo from "../ToolLogo";
 import { PROJECTS, type Project } from "../content/projects";
 import InboxDemo from "./InboxDemo";
@@ -102,10 +103,16 @@ function Hall({ ref, title, text, children }: HallProps) {
   );
 }
 
-function HowItIsBuilt({ project: { steps, tools } }: { project: Project }) {
+function HowItIsBuilt({ project: { steps, tools, screenshot } }: { project: Project }) {
   const List = steps.isInOrder ? "ol" : "ul";
   return (
-    <section className={styles.sheet} aria-label={steps.title}>
+    <section className={`${styles.sheet} ${screenshot ? styles.withScreenshot : ""}`} aria-label={steps.title}>
+      {screenshot && (
+        <figure className={styles.screenshot}>
+          <Photo picture={screenshot.picture} alt={screenshot.alt} />
+          <figcaption>{screenshot.caption}</figcaption>
+        </figure>
+      )}
       <h3>{steps.title}</h3>
       <List className={`${styles.steps} ${steps.isInOrder ? styles.inOrder : ""}`}>
         {steps.items.map(({ title, text }) => (

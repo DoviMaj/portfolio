@@ -152,6 +152,63 @@
   letter-spacing: -0.015em;
 }
 
+.screenshot img {
+  border: 2px solid rgba(23, 50, 47, 0.16);
+  border-radius: 12px;
+}
+
+.screenshot figcaption {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+/* The picture on the left, how it works beside it, the tools below both. */
+.withScreenshot {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 34px;
+}
+
+.withScreenshot .screenshot {
+  grid-row: 1 / 3;
+}
+
+.withScreenshot h3 {
+  margin-bottom: 14px;
+  font-size: 28px;
+}
+
+.withScreenshot .steps {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.withScreenshot .steps li {
+  flex: none;
+}
+
+.withScreenshot .steps b {
+  font-size: 20px;
+}
+
+.withScreenshot .steps span {
+  margin-top: 2px;
+  font-size: 17px;
+}
+
+.withScreenshot .tools {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+  padding-top: 20px;
+}
+
+.withScreenshot .inOrder li + li::before {
+  content: none;
+}
+
 .steps {
   display: flex;
   gap: 30px;
@@ -426,6 +483,18 @@
 
   .sheet {
     padding: 20px;
+  }
+
+  .withScreenshot {
+    display: block;
+  }
+
+  .withScreenshot h3 {
+    margin-top: 16px;
+  }
+
+  .screenshot figcaption {
+    font-size: 14px;
   }
 
   .sheet h3 {

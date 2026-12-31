@@ -116,7 +116,7 @@ function Trusstor() {
       className={styles.trusstor}
       title="Trusstor"
       href={links.TRUSSTOR_PAGE}
-      text="Sensors show builders what happens on site. I redesigned the platform and made it work on phones."
+      text="Sensors show builders what happens on site. I led the redesign of the whole app and made it work on phones."
     >
       <CardActions>
         <Link to={links.TRUSSTOR_PAGE}>See a sample design</Link>
@@ -151,9 +151,10 @@ function About() {
         </p>
       </div>
       <div>
+        <p>I’m looking for a senior full-stack engineer position.</p>
         <p>
-          At Swap Commerce I led a squad working on its Agentic Storefront. At Trusstor I built a React app and its design
-          system for live sensor data.
+          At Swap Commerce I led a squad working on its Agentic Storefront. At Trusstor I led the redesign of the app for
+          live sensor data, and created its design system.
         </p>
         <p className={styles.years}>
           Swap Commerce, 2024 to 2026. Trusstor, 2021 to 2024. Self-taught before that, with The Odin Project.

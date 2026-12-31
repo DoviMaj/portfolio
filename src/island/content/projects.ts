@@ -1,4 +1,5 @@
 import * as links from "../../content/links";
+import { manorsStore, moreWorkers, tabrowInbox, type Picture } from "../../content/pictures";
 import * as tools from "./tools";
 import type { Tool } from "./tools";
 
@@ -28,6 +29,8 @@ export interface Project {
   demoText: string;
   screen: { background: string; color: string };
   builtText: string;
+  /** The real product, where there is a picture that may be shown. */
+  screenshot?: { picture: Picture; alt: string; caption: string };
   tools: UsedTool[];
   steps: { title: string; isInOrder: boolean; items: Step[] };
   hardText: string;
@@ -43,6 +46,11 @@ export const PROJECTS: readonly Project[] = [
     demoText: "Your coding agents all report to one inbox. Two of them are stuck right now. Pick one and answer it.",
     screen: { background: "#141D57", color: "#FFFFFF" },
     builtText: "A Mac app, an iPhone app on the way, and a small relay between them.",
+    screenshot: {
+      picture: tabrowInbox,
+      alt: "Tabrow’s inbox: a list of agents, and one that asks to run a command",
+      caption: "The real app, with example agents.",
+    },
     tools: [
       { tool: tools.electron, usedFor: "The Mac app" },
       { tool: tools.react, usedFor: "Every screen" },
@@ -88,6 +96,11 @@ export const PROJECTS: readonly Project[] = [
     demoText: "Shoppers say what they need in their own words, and the assistant puts an outfit together. Ask it for something.",
     screen: { background: "#FFF7F6", color: "#3B0A19" },
     builtText: "It also talks out loud and lets shoppers try clothes on virtually.",
+    screenshot: {
+      picture: manorsStore,
+      alt: "The Manors store: products on the left, the shopping assistant on the right",
+      caption: "Live at Manors, a golf brand. The assistant is on the right.",
+    },
     tools: [
       { tool: tools.react, usedFor: "The chat and shop screens" },
       { tool: tools.typescript, usedFor: "All the code" },
@@ -133,6 +146,11 @@ export const PROJECTS: readonly Project[] = [
       "Lessons show systems at work. This one is about queues: upload some videos and see who gets stuck waiting.",
     screen: { background: "#E1EEF6", color: "#0B1B45" },
     builtText: "This is the new version. The one online now is plain JavaScript, with the same voices and database.",
+    screenshot: {
+      picture: moreWorkers,
+      alt: "A lesson: videos wait in a queue, and three workers take them",
+      caption: "A lesson in the new version, on queues.",
+    },
     tools: [
       { tool: tools.react, usedFor: "Lessons and animations" },
       { tool: tools.typescript, usedFor: "All the code" },
@@ -214,11 +232,11 @@ export const PROJECTS: readonly Project[] = [
   {
     name: "Trusstor",
     summary: "A live view of building sites",
-    body: "Sensors show builders who and what is where. I redesigned the platform and made it work on phones.",
+    body: "Sensors show builders who and what is where. I led the redesign of the whole app and made it work on phones.",
     link: { label: "Trusstor on LinkedIn", href: links.TRUSSTOR_LINKEDIN },
     demoText: "Sensors on people and machines show what’s happening on site. One of them needs a look. This site is made up.",
     screen: { background: "#E3EDE9", color: "#12312A" },
-    builtText: "I built the design system from scratch and added full phone support.",
+    builtText: "I led the redesign, created the design system and added full phone support.",
     tools: [
       { tool: tools.react, usedFor: "Every screen" },
       { tool: tools.typescript, usedFor: "The front end’s code" },
@@ -246,7 +264,7 @@ export const PROJECTS: readonly Project[] = [
       {
         title: "Redesigning a live product",
         problem: "Every screen had to change while builders kept using it.",
-        answer: "I built a design system from scratch, so each new screen came from the same parts.",
+        answer: "I led the redesign of the whole app and created its design system, so every screen came from the same parts.",
       },
       {
         title: "Data from other products",
@@ -304,6 +322,7 @@ export const CONTACT_NAME = "Contact";
 export const PLACE_NAMES: readonly string[] = [START_NAME, ...PROJECTS.map(({ name }) => name), CONTACT_NAME];
 export const CONTACT_STOP = PLACE_NAMES.length - 1;
 
+export const CONTACT_SUMMARY = "I’m looking for a senior full-stack engineer position";
 export const CONTACT_TEXT =
   "I work in React, TypeScript and Node.js, and build with LLMs. Tell me what your team is working on.";
 
