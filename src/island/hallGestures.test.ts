@@ -5,21 +5,23 @@ import type { Island } from "./scene/island";
 // The gestures look at the elements under the finger. These tests have none.
 vi.stubGlobal("Element", Object);
 
-function setUp(position: number) {
+function setUp(position: number, target: unknown = null) {
   const nudgeHall = vi.fn();
   const leave = vi.fn();
   const island = { hallPosition: () => position, nudgeHall } as unknown as Island;
   const gestures = createHallGestures(() => island, leave);
+  const preventDefault = vi.fn();
   const swipe = (distances: number[]) => {
     let y = 600;
     const touches = () => [{ clientX: 200, clientY: y }];
     gestures.onTouchStart({ touches: touches() } as unknown as TouchEvent);
     for (const distance of distances) {
       y -= distance;
-      gestures.onTouchMove({ touches: touches(), target: null, currentTarget: null } as unknown as TouchEvent);
+      const move = { touches: touches(), target, currentTarget: null, cancelable: true, preventDefault };
+      gestures.onTouchMove(move as unknown as TouchEvent);
     }
   };
-  return { swipe, nudgeHall, leave };
+  return { swipe, nudgeHall, leave, preventDefault };
 }
 
 describe("swiping inside a building", () => {
@@ -28,6 +30,21 @@ describe("swiping inside a building", () => {
     swipe([33, 33]);
     expect(nudgeHall.mock.calls).toEqual([[expect.closeTo(0.1)], [expect.closeTo(0.1)]]);
     expect(leave).not.toHaveBeenCalled();
+  });
+
+  it("doesn't let the browser drag the page along, from the smallest move on", () => {
+    const { swipe, preventDefault } = setUp(1);
+    swipe([2, 33]);
+    expect(preventDefault).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves a panel with more text to the browser", () => {
+    vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));
+    const panel = { scrollHeight: 900, clientHeight: 300, scrollTop: 0, parentElement: null };
+    const { swipe, nudgeHall, preventDefault } = setUp(1, panel);
+    swipe([2, 33]);
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(nudgeHall).not.toHaveBeenCalled();
   });
 
   it("walks out past the last hall, once", () => {

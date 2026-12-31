@@ -79,14 +79,18 @@ export function createHallGestures(getIsland: () => Island | null, leave: () => 
       touch = finger ? { x: finger.clientX, y: finger.clientY, hasMoved: false } : null;
     },
 
+    /** Needs a listener that isn't passive. */
     onTouchMove(event: TouchEvent) {
       const finger = event.touches[0];
-      if (!touch || !finger) return;
+      // Two fingers zoom.
+      if (!touch || !finger || event.touches.length > 1) return;
       const deltaX = touch.x - finger.clientX;
       const deltaY = touch.y - finger.clientY;
-      if (Math.abs(deltaX) + Math.abs(deltaY) < SHORTEST_SWIPE) return;
       const isNewGesture = !touch.hasMoved;
       if (isNewGesture) isPanelScrolling = canScrollItself(event.target, event.currentTarget, deltaX, deltaY);
+      // Safari on the iPhone would drag the whole page along, and it decides on the very first move.
+      if (!isPanelScrolling && event.cancelable) event.preventDefault();
+      if (Math.abs(deltaX) + Math.abs(deltaY) < SHORTEST_SWIPE) return;
       touch = { x: finger.clientX, y: finger.clientY, hasMoved: true };
       if (!isPanelScrolling) walk(longer(deltaX, deltaY) / SWIPE_PER_HALL, isNewGesture);
     },

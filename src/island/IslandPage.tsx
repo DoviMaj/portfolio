@@ -252,7 +252,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
     const options = { signal: listeners.signal, passive: true };
     page.addEventListener("wheel", gestures.onWheel, options);
     page.addEventListener("touchstart", gestures.onTouchStart, options);
-    page.addEventListener("touchmove", gestures.onTouchMove, options);
+    page.addEventListener("touchmove", gestures.onTouchMove, { ...options, passive: false });
     return () => listeners.abort();
   }, [isInside]);
 
