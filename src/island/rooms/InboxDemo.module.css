@@ -1,0 +1,147 @@
+.inbox {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.agents {
+  flex: 1 1 250px;
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.agents ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agents button {
+  width: 100%;
+  min-height: 56px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #1d2768;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.agents button[aria-pressed="true"] {
+  background: #33429a;
+}
+
+.agents svg {
+  flex: none;
+}
+
+.agents button span > * {
+  display: block;
+}
+
+.working,
+.stuck {
+  font-weight: 500;
+  color: #b9c6ff;
+}
+
+.stuck {
+  color: #ffc96b;
+}
+
+.request {
+  flex: 1.5 1 280px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #0a1138;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.request h3 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.request p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #b9c6ff;
+}
+
+.request pre {
+  margin: 0 0 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #050926;
+  font: 500 17px ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answers button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #24307c;
+  color: #fff;
+  font-size: 17px;
+}
+
+.answers button:first-child {
+  background: #8fb4ff;
+  color: #0a1138;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .inbox {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .agents,
+  .request {
+    flex: none;
+  }
+
+  /* The question comes first: that is what there is to do. */
+  .request {
+    order: -1;
+    padding: 18px;
+    min-height: 236px;
+  }
+
+  .request h3 {
+    font-size: 23px;
+  }
+
+  .request p {
+    margin-bottom: 14px;
+    font-size: 17px;
+  }
+
+  .request pre {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+  }
+}
