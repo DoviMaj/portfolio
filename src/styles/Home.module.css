@@ -29,8 +29,8 @@
   margin-top: 12px;
 }
 
-.tabrow {
-  --fill: #141b33;
+.storefront {
+  --fill: #4b1a26;
   --on: #fff;
   --title-size: 76px;
   --phone-title-size: 50px;
@@ -42,31 +42,41 @@
   padding-bottom: 0;
 }
 
-.tabrow > :first-child {
+.storefront > :first-child {
   align-self: end;
 }
 
-.tabrowPicture {
+.widePicture {
   grid-column: 2;
   grid-row: 1 / 6;
   margin-right: -32px;
+  overflow: hidden;
+  border: 1px solid #7b4452;
+  border-width: 1px 0 0 1px;
+  border-radius: 14px 0 0;
+}
+
+.tabrow {
+  --fill: #141b33;
+  --on: #fff;
+  --min-height: 700px;
+  grid-column: span 7;
+  padding-bottom: 0;
+}
+
+/* Runs out of the card at the right and the bottom. */
+.tabrowPicture {
+  flex: 1;
+  margin: 24px -32px 0 0;
   overflow: hidden;
   border: 1px solid #3a4573;
   border-width: 1px 0 0 1px;
   border-radius: 14px 0 0;
 }
 
-.storefront {
-  --fill: #4b1a26;
-  --on: #fff;
-  --min-height: 760px;
-  grid-column: span 7;
-}
-
-.hint {
-  margin-top: 12px;
-  color: #e6d3d3;
-  font-size: 16px;
+.tabrowPicture img {
+  width: 150%;
+  max-width: none;
 }
 
 .learnctl {
@@ -185,19 +195,19 @@
     grid-column: span 12;
   }
 
-  .tabrow {
+  .storefront {
     display: flex;
   }
 
-  .tabrow > :first-child {
+  .storefront > :first-child {
     align-self: start;
   }
 
-  .tabrowPicture {
+  .widePicture {
     margin-top: 24px;
   }
 
-  .storefront,
+  .tabrow,
   .learnctl {
     --min-height: 0;
   }
@@ -224,17 +234,18 @@
     padding: 0 8px;
   }
 
+  .storefront,
   .tabrow {
     padding-bottom: 0;
   }
 
+  .widePicture,
   .tabrowPicture {
     margin: 24px -16px 0 0;
   }
 
   .tabrowPicture img {
     width: 210%;
-    max-width: none;
   }
 
   .learnctlPicture {

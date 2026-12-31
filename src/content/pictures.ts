@@ -9,9 +9,6 @@ import oneWorkerUrl from "../images/lesson-2.webp";
 import moreWorkersUrl from "../images/lesson-3.webp";
 import threeAtOnceUrl from "../images/lesson-4.webp";
 import queueEmptyUrl from "../images/lesson-5.webp";
-import bagUrl from "../images/bag.webp";
-import dressUrl from "../images/dress.webp";
-import hatUrl from "../images/hat.webp";
 
 export interface Picture {
   url: string;
@@ -31,6 +28,3 @@ export const oneWorker: Picture = { url: oneWorkerUrl, width: 1800, height: 1110
 export const moreWorkers: Picture = { url: moreWorkersUrl, width: 1800, height: 1110 };
 export const threeAtOnce: Picture = { url: threeAtOnceUrl, width: 1800, height: 1110 };
 export const queueEmpty: Picture = { url: queueEmptyUrl, width: 1800, height: 1110 };
-export const bag: Picture = { url: bagUrl, width: 960, height: 640 };
-export const dress: Picture = { url: dressUrl, width: 960, height: 1454 };
-export const hat: Picture = { url: hatUrl, width: 960, height: 640 };

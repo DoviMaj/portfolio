@@ -184,6 +184,13 @@
   }
 }
 
+/* A small phone: the hand stays below the text at the top. */
+@media (max-width: 360px) and (max-aspect-ratio: 1/1) {
+  .swipe {
+    --way: 24px;
+  }
+}
+
 /* Without motion: the hand at the end of its way, with the trail behind it. */
 @media (prefers-reduced-motion: reduce) {
   .swipe,

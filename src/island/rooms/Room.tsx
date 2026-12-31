@@ -76,7 +76,7 @@ export default function Room({ projectNumber, hall, isTouch, collectHall, onWalk
           ) : (
             project.screenshot && (
               <section className={`${styles.screen} ${styles.product}`} style={project.screen} aria-label="The real product">
-                <RealProduct screenshot={project.screenshot} link={project.link} />
+                <RealProduct screenshot={project.screenshot} />
               </section>
             )
           )}

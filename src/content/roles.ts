@@ -4,8 +4,9 @@ export interface Role {
   label: string;
 }
 
-export const OWN_PRODUCT: Role = { kind: "own", label: "My own product" };
-export const OWN_OPEN_SOURCE: Role = { kind: "own", label: "My own, open source" };
-export const SWAP_JOB: Role = { kind: "job", label: "My job at Swap Commerce" };
-export const TRUSSTOR_JOB: Role = { kind: "job", label: "My job at Trusstor" };
-export const CONTRIBUTION: Role = { kind: "contribution", label: "Open source I contributed to" };
+export const OWN_PRODUCT: Role = { kind: "own", label: "Product" };
+export const OWN_OPEN_SOURCE: Role = { kind: "own", label: "Open source" };
+// For a job, the label is the years. The company’s name and the job title stand next to it.
+export const SWAP_JOB: Role = { kind: "job", label: "2024–2026" };
+export const TRUSSTOR_JOB: Role = { kind: "job", label: "2021–2024" };
+export const CONTRIBUTION: Role = { kind: "contribution", label: "Contributor" };

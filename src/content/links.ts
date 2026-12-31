@@ -1,6 +1,7 @@
 export const EMAIL = "mailto:dovimajowka@gmail.com";
 export const GITHUB = "https://github.com/DoviMaj";
 export const LINKEDIN = "https://linkedin.com/in/dovid-majowka";
+export const SWAP = "https://www.swap-commerce.com";
 export const SWAP_STOREFRONT = "https://www.swap-commerce.com/storefront";
 export const TABROW = "https://tabrow.dev";
 export const LEARNCTL = "https://learnctl.vercel.app";

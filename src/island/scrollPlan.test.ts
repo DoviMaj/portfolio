@@ -19,9 +19,9 @@ describe.each([
   });
 
   it("rests at a building before it walks on", () => {
-    const atTabrow = scrollTopOf(1, SCREEN, plan);
-    expect(stopAtScroll(atTabrow + SCREEN * plan.rest * 0.9, SCREEN, plan)).toBe(1);
-    expect(stopAtScroll(atTabrow + SCREEN * (plan.rest + 0.2), SCREEN, plan)).toBeGreaterThan(1);
+    const atFirstBuilding = scrollTopOf(1, SCREEN, plan);
+    expect(stopAtScroll(atFirstBuilding + SCREEN * plan.rest * 0.9, SCREEN, plan)).toBe(1);
+    expect(stopAtScroll(atFirstBuilding + SCREEN * (plan.rest + 0.2), SCREEN, plan)).toBeGreaterThan(1);
   });
 
   it("never walks back while the page scrolls down", () => {

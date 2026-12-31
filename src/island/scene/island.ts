@@ -24,7 +24,7 @@ import { createStage, type Stage } from "./stage";
 import { createVillagers } from "./villagers";
 import { createWalker } from "./walker";
 
-const SKIES = ["#123b3f", "#16305c", "#4b2147", "#14494a", "#5b2a33", "#1f4470", "#3b2b61", "#123b3f"];
+const SKIES = ["#123b3f", "#4b2147", "#16305c", "#14494a", "#5b2a33", "#1f4470", "#3b2b61", "#123b3f"];
 const FOG = { near: 24, far: 62 };
 const NO_FOG = { near: 200, far: 400 };
 const CLICK_MOVES_LESS_THAN = 8;
@@ -73,8 +73,8 @@ function createPlots(scene: THREE.Scene) {
   const lot = createLot();
   const plots: Plot[] = [
     { ...createSignpost(), nameY: 2.9, halfWidth: 1, radius: 0.5 },
-    { ...createTabrowTower(), nameY: 5.4, halfWidth: 2.2, radius: 2.5 },
     { ...createShoppingStreet(), nameY: 3.75, halfWidth: 2.75, radius: 2.5 },
+    { ...createTabrowTower(), nameY: 5.4, halfWidth: 2.2, radius: 2.5 },
     { ...createSchool(), nameY: 4.9, halfWidth: 2.95, radius: 2.5 },
     { ...createWorkshop(), nameY: 3.3, halfWidth: 2.6, radius: 2.5 },
     { ...createBuildingSite(), nameY: 5.1, halfWidth: 2.8, radius: 2.5 },

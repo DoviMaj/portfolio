@@ -110,8 +110,8 @@ export interface Interior {
 }
 
 export const INTERIORS: Record<number, Interior> = {
-  1: { wall: "#24398f", floor: "#8a5f3f", rug: "#f2604a", furnish: furnishTabrow },
-  2: { wall: "#c04a68", floor: "#d9a778", rug: "#fff0e0", furnish: furnishStorefront },
+  1: { wall: "#c04a68", floor: "#d9a778", rug: "#fff0e0", furnish: furnishStorefront },
+  2: { wall: "#24398f", floor: "#8a5f3f", rug: "#f2604a", furnish: furnishTabrow },
   3: { wall: "#2a7f74", floor: "#a9764d", rug: "#ffc44d", furnish: furnishLearnctl },
   4: { wall: "#a9502b", floor: "#6f4430", rug: "#ffc44d", furnish: furnishSkills },
   5: { wall: "#d98f2b", floor: "#a7a19a", rug: "#2f7d6d", furnish: furnishTrusstor },
