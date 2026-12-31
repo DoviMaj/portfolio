@@ -2,8 +2,7 @@ import type { MetaDescriptor } from "react-router";
 
 const SITE = "https://portfolio-dovimaj.vercel.app";
 const HOME_TITLE = "Dovid Majowka, senior full-stack engineer";
-const DESCRIPTION =
-  "React, TypeScript, Node.js and LLM integrations. 6+ years of experience. See the Agentic Storefront I worked on at Swap Commerce, and my own products, Tabrow and learnctl.";
+const DESCRIPTION = "Most recently team lead at Swap Commerce.";
 /** What a shared link shows. Chat apps want a full address, and a picture of this size. */
 const SHARE_PICTURE = {
   url: `${SITE}/share.jpg`,
