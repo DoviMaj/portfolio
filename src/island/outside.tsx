@@ -37,13 +37,21 @@ interface WelcomeProps {
 export function Welcome({ isTouch, hint }: WelcomeProps) {
   return (
     <section className={styles.welcome}>
-      <h1>
-        <span>I’m Dovid.</span> <span>I build AI products.</span>
-      </h1>
+      <div>
+        <h1>
+          <span>I’m Dovid,</span>{" "}
+          <span>
+            senior <span className={styles.unbroken}>full-stack</span> engineer.
+          </span>
+        </h1>
+        <p className={styles.expertise}>
+          React, TypeScript, Node.js and LLM integrations. 6+ years, most recently team lead at Swap Commerce.
+        </p>
+      </div>
       <div className={styles.guide}>
         <p>
-          Every building here is a project. <strong>{isTouch ? "Swipe up" : "Scroll"}</strong> to walk between them, then{" "}
-          {isTouch ? "tap" : "click"} one to go inside.
+          The companies I worked for, and my own products. <strong>{isTouch ? "Swipe up" : "Scroll"}</strong> to walk, then{" "}
+          {isTouch ? "tap" : "click"} a building to go inside.
         </p>
         {hint}
       </div>

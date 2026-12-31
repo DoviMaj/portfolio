@@ -36,14 +36,18 @@
 
 .welcome h1 {
   margin: 0 0 22px;
-  font-size: clamp(46px, 6vw, 92px);
+  font-size: clamp(42px, 5.2vw, 80px);
   line-height: 0.94;
   font-weight: 800;
   letter-spacing: -0.025em;
 }
 
-.welcome h1 span {
+.welcome h1 > span {
   display: block;
+}
+
+.unbroken {
+  white-space: nowrap;
 }
 
 .guide {
@@ -55,7 +59,20 @@
   font-weight: 800;
 }
 
-.welcome p {
+.expertise {
+  width: fit-content;
+  max-width: 400px;
+  margin-bottom: 14px;
+  padding: 12px 22px 13px;
+  border-radius: 18px;
+  background: var(--sun);
+  color: var(--deep);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.guide p {
   max-width: 400px;
   padding: 18px 22px;
   border-radius: 18px;
@@ -311,7 +328,13 @@
     justify-content: space-between;
   }
 
-  .welcome p {
+  .expertise {
+    max-width: 330px;
+    padding: 10px 16px 11px;
+    font-size: 16px;
+  }
+
+  .guide p {
     font-size: 18px;
   }
 
@@ -357,6 +380,25 @@
   }
 }
 
+/* A low window on a computer: wider, so that the text ends above the hint. */
+@media (max-height: 720px) and (min-aspect-ratio: 1/1) {
+  .welcome {
+    top: 80px;
+  }
+
+  .welcome h1 {
+    margin-bottom: 16px;
+    font-size: min(5.2vw, 56px);
+  }
+
+  .expertise,
+  .guide p {
+    max-width: 540px;
+    padding-block: 11px 12px;
+    font-size: 18px;
+  }
+}
+
 /* A phone held sideways */
 @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
   .header {
@@ -374,7 +416,14 @@
     font-size: 40px;
   }
 
-  .welcome p {
+  .expertise {
+    max-width: 340px;
+    margin-bottom: 8px;
+    padding: 8px 16px 9px;
+    font-size: 15px;
+  }
+
+  .guide p {
     max-width: 340px;
     padding: 12px 16px;
     font-size: 16px;
@@ -413,6 +462,16 @@
 }
 
 @media (max-width: 360px) {
+  .welcome h1 {
+    margin-bottom: 14px;
+    font-size: 36px;
+  }
+
+  .guide p {
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+
   .header {
     justify-content: flex-end;
   }

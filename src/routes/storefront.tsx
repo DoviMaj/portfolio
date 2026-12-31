@@ -20,7 +20,7 @@ export default function Storefront() {
             <h1>Agentic Storefront</h1>
             <p>
               A product of <a href={SWAP_STOREFRONT}>Swap Commerce</a>. Shoppers say what they need in their own words, and the
-              store answers with the right clothes. I led a squad of engineers working on it.
+              store answers with the right clothes. I worked at Swap from 2024 to 2026, and led the squad of 6+ engineers on it.
             </p>
           </div>
           <LiveStore

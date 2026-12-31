@@ -4,17 +4,16 @@ import Card, { CardActions } from "../components/Card";
 import LessonScroll from "../components/LessonScroll";
 import Photo from "../components/Photo";
 import PullRequestBlocks from "../components/PullRequestBlocks";
-import ShoppingChat from "../components/ShoppingChat";
 import SkillList from "../components/SkillList";
 import StoreRow from "../components/StoreRow";
 import TopBar from "../components/TopBar";
 import * as links from "../content/links";
 import { pageMeta } from "../content/pageMeta";
-import { learnctlPath, tabrowInbox } from "../content/pictures";
+import { learnctlPath, manorsStore, tabrowInbox } from "../content/pictures";
 import { CONTRIBUTION, OWN_OPEN_SOURCE, OWN_PRODUCT, SWAP_JOB, TRUSSTOR_JOB } from "../content/roles";
 import styles from "../styles/Home.module.css";
 
-const headline = "I work on AI products for people who shop, learn and write code.";
+const headline = "Senior full-stack engineer in React, TypeScript, Node.js and LLM integrations.";
 
 export const meta = () => pageMeta(links.SIMPLE_PAGE);
 
@@ -25,8 +24,8 @@ export default function Simple() {
       <main>
         <Headline />
         <section className={styles.work} aria-label="Work">
-          <Tabrow />
           <Storefront />
+          <Tabrow />
           <Learnctl />
         </section>
         <StoreRow />
@@ -67,7 +66,7 @@ function Tabrow() {
         <a href={links.TABROW}>Visit tabrow.dev</a>
       </CardActions>
       <div className={styles.tabrowPicture}>
-        <Photo picture={tabrowInbox} alt="Tabrow: a list of agents, and one that asks to run a command" isUrgent />
+        <Photo picture={tabrowInbox} alt="Tabrow: a list of agents, and one that asks to run a command" />
       </div>
     </Card>
   );
@@ -78,15 +77,17 @@ function Storefront() {
     <Card
       className={styles.storefront}
       role={SWAP_JOB}
-      title="Agentic Storefront"
+      title="Swap Commerce"
       href={links.STOREFRONT_PAGE}
-      text="Swap Commerce’s shopping assistant, live in 52 brands’ online stores. I led a squad of engineers on it."
+      text="Swap makes software for online brands, and raised $100 million in January 2026. I was team lead for 6+ engineers on Agentic Storefront, its shopping assistant, live in 52 brands’ stores."
     >
-      <ShoppingChat />
-      <p className={styles.hint}>An example with stock photos. The real stores are just below.</p>
       <CardActions>
         <Link to={links.STOREFRONT_PAGE}>See the project and live stores</Link>
+        <a href={links.SWAP}>Visit Swap</a>
       </CardActions>
+      <div className={styles.widePicture}>
+        <Photo picture={manorsStore} alt="The Manors store: products on the left, the shopping assistant on the right" isUrgent />
+      </div>
     </Card>
   );
 }
@@ -121,7 +122,7 @@ function Trusstor() {
       role={TRUSSTOR_JOB}
       title="Trusstor"
       href={links.TRUSSTOR_PAGE}
-      text="Sensors show builders what happens on site. I led the redesign of the whole app and made it work on phones."
+      text="A construction tech company in Tel Aviv, where I was a full-stack developer. Its sensors show builders what happens on site. I led the redesign of the whole app and made it work on phones."
     >
       <CardActions>
         <Link to={links.TRUSSTOR_PAGE}>See a sample design</Link>
@@ -147,7 +148,7 @@ function About() {
   return (
     <section className={styles.about} id="about">
       <div>
-        <h2>I’m Dovid, a full-stack engineer. I work in React, TypeScript and Node.js, and build with LLMs.</h2>
+        <h2>I’m Dovid. I have 6+ years of experience, most recently as a team lead.</h2>
         <p className={styles.contact}>
           <a className={styles.email} href={links.EMAIL}>
             Email me
@@ -157,7 +158,7 @@ function About() {
         </p>
       </div>
       <div>
-        <p>I’m looking for a senior full-stack engineer position.</p>
+        <p>I’m looking for my next senior full-stack role.</p>
         <p>
           At Swap Commerce I led a squad working on its Agentic Storefront. At Trusstor I led the redesign of the app for
           live sensor data, and created its design system.

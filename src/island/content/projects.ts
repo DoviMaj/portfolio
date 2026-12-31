@@ -1,6 +1,6 @@
 import * as links from "../../content/links";
 import { manorsStore, moreWorkers, tabrowInbox, type Picture } from "../../content/pictures";
-import { picturedStores, type Store } from "../../content/storefront";
+import { manorsStore as manors, picturedStores, type Store } from "../../content/storefront";
 import {
   CONTRIBUTION,
   OWN_OPEN_SOURCE,
@@ -34,6 +34,8 @@ export interface Screenshot {
   picture: Picture;
   alt: string;
   caption: string;
+  /** Where to see it live. */
+  url: string;
   /** Where the part that matters is, from left to right. A phone shows only that part. */
   focus?: string;
   alsoAt?: readonly Store[];
@@ -58,70 +60,19 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    name: "Tabrow",
-    role: OWN_PRODUCT,
-    summary: "A Mac app for coding agents, iPhone coming soon",
-    body: "One inbox for Claude Code, Codex, OpenCode and Antigravity. When an agent gets stuck, it comes to you.",
-    link: { label: "Open tabrow.dev", href: links.TABROW },
-    demoText: "Your coding agents all report to one inbox. This one wants to run a command, and your answer is one click.",
-    screen: { background: "#141D57", color: "#FFFFFF" },
-    builtText: "A Mac app, an iPhone app on the way, and a small relay between them.",
-    screenshot: {
-      picture: tabrowInbox,
-      alt: "Tabrow’s inbox: a list of agents, and one that asks to run a command",
-      caption: "The real app, with example agents.",
-      focus: "55%",
-    },
-    tools: [
-      { tool: tools.electron, usedFor: "The Mac app" },
-      { tool: tools.react, usedFor: "Every screen" },
-      { tool: tools.typescript, usedFor: "All the code" },
-      { tool: tools.expo, usedFor: "The iPhone app, coming soon" },
-      { tool: tools.threejs, usedFor: "3D graphics" },
-      { tool: tools.cloudflare, usedFor: "Server and database" },
-    ],
-    steps: {
-      title: "When an agent gets stuck",
-      isInOrder: true,
-      items: [
-        { title: "The agent asks", text: "It runs in a terminal, on the plan you already pay for." },
-        { title: "A hook reports it", text: "Claude Code tells Tabrow each time its state changes." },
-        { title: "It lands in your Inbox", text: "One list of everything that’s waiting for you." },
-        { title: "You answer", text: "On the Mac, or on your phone through an encrypted relay." },
-      ],
-    },
-    hardText: "A stuck agent is wasted time, and nobody is watching the terminal.",
-    hardParts: [
-      {
-        title: "Four agents, four ways of asking",
-        problem: "Claude Code, Codex, OpenCode and Antigravity share no common format.",
-        answer: "Every request becomes the same kind of question in one Inbox, so a yes is always one click.",
-      },
-      {
-        title: "Agents started somewhere else",
-        problem: "People open agents in any terminal, not just in Tabrow.",
-        answer: "For Claude Code I add hooks to its settings file. Those sessions then join the list by themselves.",
-      },
-      {
-        title: "Saying yes from a phone",
-        problem: "That yes runs a command on your Mac, so nobody in between should be able to read it.",
-        answer: "The link is end-to-end encrypted with the Noise protocol. The relay passes on messages it can’t open.",
-      },
-    ],
-  },
-  {
-    name: "Agentic Storefront",
+    name: "Swap Commerce",
     role: SWAP_JOB,
-    summary: "An AI shopping assistant",
-    body: "Swap Commerce’s product: shoppers chat, and it styles them. It’s live in 52 brands’ online stores. I led a squad of engineers on it.",
-    link: { label: "See it at Manors", href: "https://ai.manorsgolf.com" },
-    demoText: "Shoppers say what they need in their own words, and the assistant finds the products and puts an outfit together.",
+    summary: "Team lead for its AI shopping assistant",
+    body: "Swap makes software for online brands, and raised $100 million in January 2026. I led a squad of 6+ engineers on its Agentic Storefront, live in 52 brands’ stores.",
+    link: { label: "Visit Swap", href: links.SWAP },
+    demoText: "I led the squad on Agentic Storefront, Swap’s AI shopping assistant. Shoppers say what they need, and it puts an outfit together.",
     screen: { background: "#FFF7F6", color: "#3B0A19" },
     builtText: "It also talks out loud and lets shoppers try clothes on virtually.",
     screenshot: {
       picture: manorsStore,
       alt: "The Manors store: products on the left, the shopping assistant on the right",
       caption: "Live at Manors, a golf brand, with the assistant on the right.",
+      url: manors.url,
       focus: "right",
       alsoAt: picturedStores,
     },
@@ -162,6 +113,59 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
+    name: "Tabrow",
+    role: OWN_PRODUCT,
+    summary: "A Mac app for coding agents, iPhone coming soon",
+    body: "One inbox for Claude Code, Codex, OpenCode and Antigravity. When an agent gets stuck, it comes to you.",
+    link: { label: "Open tabrow.dev", href: links.TABROW },
+    demoText: "Your coding agents all report to one inbox. This one wants to run a command, and your answer is one click.",
+    screen: { background: "#141D57", color: "#FFFFFF" },
+    builtText: "A Mac app, an iPhone app on the way, and a small relay between them.",
+    screenshot: {
+      picture: tabrowInbox,
+      alt: "Tabrow’s inbox: a list of agents, and one that asks to run a command",
+      caption: "The real app, with example agents.",
+      url: links.TABROW,
+      focus: "55%",
+    },
+    tools: [
+      { tool: tools.electron, usedFor: "The Mac app" },
+      { tool: tools.react, usedFor: "Every screen" },
+      { tool: tools.typescript, usedFor: "All the code" },
+      { tool: tools.expo, usedFor: "The iPhone app, coming soon" },
+      { tool: tools.threejs, usedFor: "3D graphics" },
+      { tool: tools.cloudflare, usedFor: "Server and database" },
+    ],
+    steps: {
+      title: "When an agent gets stuck",
+      isInOrder: true,
+      items: [
+        { title: "The agent asks", text: "It runs in a terminal, on the plan you already pay for." },
+        { title: "A hook reports it", text: "Claude Code tells Tabrow each time its state changes." },
+        { title: "It lands in your Inbox", text: "One list of everything that’s waiting for you." },
+        { title: "You answer", text: "On the Mac, or on your phone through an encrypted relay." },
+      ],
+    },
+    hardText: "A stuck agent is wasted time, and nobody is watching the terminal.",
+    hardParts: [
+      {
+        title: "Four agents, four ways of asking",
+        problem: "Claude Code, Codex, OpenCode and Antigravity share no common format.",
+        answer: "Every request becomes the same kind of question in one Inbox, so a yes is always one click.",
+      },
+      {
+        title: "Agents started somewhere else",
+        problem: "People open agents in any terminal, not just in Tabrow.",
+        answer: "For Claude Code I add hooks to its settings file. Those sessions then join the list by themselves.",
+      },
+      {
+        title: "Saying yes from a phone",
+        problem: "That yes runs a command on your Mac, so nobody in between should be able to read it.",
+        answer: "The link is end-to-end encrypted with the Noise protocol. The relay passes on messages it can’t open.",
+      },
+    ],
+  },
+  {
     name: "learnctl",
     role: OWN_OPEN_SOURCE,
     summary: "Five-minute lessons for developers",
@@ -175,6 +179,7 @@ export const PROJECTS: readonly Project[] = [
       picture: moreWorkers,
       alt: "A lesson: videos wait in a queue, and three workers take them",
       caption: "A lesson in the new version, on queues.",
+      url: links.LEARNCTL,
     },
     tools: [
       { tool: tools.react, usedFor: "Lessons and animations" },
@@ -258,10 +263,10 @@ export const PROJECTS: readonly Project[] = [
   {
     name: "Trusstor",
     role: TRUSSTOR_JOB,
-    summary: "A live view of building sites",
-    body: "Sensors show builders who and what is where. I led the redesign of the whole app and made it work on phones.",
+    summary: "Full-stack developer, led the app’s redesign",
+    body: "A construction tech company in Tel Aviv. Its sensors show builders who and what is where on site. I led the redesign of the whole app and made it work on phones.",
     link: { label: "Trusstor on LinkedIn", href: links.TRUSSTOR_LINKEDIN },
-    demoText: "Sensors on people and machines show what’s happening on site. One of them needs a look. This site is made up.",
+    demoText: "I was a full-stack developer at this construction tech company. Its sensors show what’s happening on site. This site is made up.",
     screen: { background: "#E3EDE9", color: "#12312A" },
     builtText: "I led the redesign, created the design system and added full phone support.",
     tools: [
@@ -350,9 +355,9 @@ export const CONTACT_NAME = "Contact";
 export const PLACE_NAMES: readonly string[] = [START_NAME, ...PROJECTS.map(({ name }) => name), CONTACT_NAME];
 export const CONTACT_STOP = PLACE_NAMES.length - 1;
 
-export const CONTACT_SUMMARY = "I’m looking for a senior full-stack engineer position";
+export const CONTACT_SUMMARY = "I’m looking for my next senior full-stack role";
 export const CONTACT_TEXT =
-  "I work in React, TypeScript and Node.js, and build with LLMs. Tell me what your team is working on.";
+  "React, TypeScript, Node.js and LLM integrations, from the first idea to production. Tell me what your team is working on.";
 
 /** In the order of HIDDEN in scene/layout.ts. */
 export const HIDDEN_THINGS: readonly Step[] = [
