@@ -5,6 +5,8 @@ const CARD_GAP = 26;
 const PAGE_MARGIN = 44;
 const HEADER_HEIGHT = 84;
 const NAVIGATION_HEIGHT = 96;
+/** A phone held sideways. The same height as in the styles. */
+const LOW_SCREEN = { height: 540, header: 50, navigation: 66 };
 const BUBBLE = { halfWidth: 130, height: 210, gap: 14 };
 const HALL_OUT_OF_SIGHT = 0.97;
 
@@ -55,9 +57,11 @@ export function createOverlay(root: HTMLElement) {
     const size = sizes.get(card);
     const screen = sizes.get(root);
     if (!size || !screen) return;
-    const lowest = screen.height - size.height - NAVIGATION_HEIGHT;
+    const isLow = screen.height <= LOW_SCREEN.height;
+    const highest = isLow ? LOW_SCREEN.header : HEADER_HEIGHT;
+    const lowest = screen.height - size.height - (isLow ? LOW_SCREEN.navigation : NAVIGATION_HEIGHT);
     const x = Math.max(PAGE_MARGIN, cardX - size.width - CARD_GAP);
-    const y = Math.max(HEADER_HEIGHT, Math.min(lowest, cardY - size.height / 2));
+    const y = Math.max(highest, Math.min(lowest, cardY - size.height / 2));
     card.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   }
 

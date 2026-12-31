@@ -36,7 +36,7 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
     return null;
   }
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW.landscape, 1, 0.1, 200);

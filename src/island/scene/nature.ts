@@ -39,8 +39,8 @@ interface LandPlan {
 function addLand(scene: THREE.Scene, plan: LandPlan, border: number, y: number, material: THREE.Material) {
   const corners = 600;
   const { west, east, back, front, roundEnds } = plan;
-  const waves = (corner: number, phase: number) =>
-    Math.sin(corner * 0.16 + phase) * 1.1 + Math.sin(corner * 0.43 + phase * 2) * 0.4;
+  const waves = (x: number, phase: number) =>
+    Math.sin(x * 0.16 + phase) * 1.1 + Math.sin(x * 0.43 + phase * 2) * 0.4;
   // The outline is drawn standing up and laid down after, so its y points away from the visitor.
   const frontEdge: THREE.Vector2[] = [];
   const backEdge: THREE.Vector2[] = [];
@@ -48,8 +48,8 @@ function addLand(scene: THREE.Scene, plan: LandPlan, border: number, y: number, 
     const x = lerp(west - border, east + border, corner / corners);
     const intoRoundEnd = Math.max(0, Math.abs(corner / corners - 0.5) * 2 - (1 - roundEnds)) / roundEnds;
     const width = Math.sqrt(Math.max(0, 1 - intoRoundEnd ** 2));
-    frontEdge.push(new THREE.Vector2(x, -width * (front + border + waves(corner, 1))));
-    backEdge.push(new THREE.Vector2(x, width * (back + border + waves(corner, 4))));
+    frontEdge.push(new THREE.Vector2(x, -width * (front + border + waves(x, 1))));
+    backEdge.push(new THREE.Vector2(x, width * (back + border + waves(x, 4))));
   }
   const outline = new THREE.Shape([...frontEdge, ...backEdge.reverse()]);
   const geometry = new THREE.ExtrudeGeometry(outline, { depth: 0.5, bevelEnabled: false });

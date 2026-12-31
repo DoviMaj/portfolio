@@ -130,6 +130,10 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
 
   // ---- Starting and stopping the scene ----
 
+  // Somebody may have scrolled before the scene was there.
+  const goToScrolledStop = useEffectEvent(() => {
+    if (scroller.current?.scrollTop) walkToScroll();
+  });
   const enterFromScene = useEffectEvent((projectNumber: number) => void enter(projectNumber));
   const reportUnavailable = useEffectEvent(onUnavailable);
 
@@ -167,6 +171,7 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
       }
       island.current = created;
       setIsReady(true);
+      goToScrolledStop();
     }
 
     start(canvasElement).catch((error: unknown) => {
@@ -207,12 +212,17 @@ export default function IslandPage({ onUnavailable }: IslandPageProps) {
 
   // ---- Scrolling, keys and swipes ----
 
+  function walkToScroll() {
+    const page = scroller.current;
+    if (page) island.current?.scrollTo(stopAtScroll(page.scrollTop, page.clientHeight, scrollPlan));
+  }
+
   function followScroll() {
     const page = scroller.current;
     if (!page || isInside) return;
     const isOwnWalk = followedTo.current !== null && Math.abs(page.scrollTop - followedTo.current) < SAME_SCROLL;
     followedTo.current = null;
-    if (!isOwnWalk) island.current?.scrollTo(stopAtScroll(page.scrollTop, page.clientHeight, scrollPlan));
+    if (!isOwnWalk) walkToScroll();
   }
 
   function goTo(stop: number) {

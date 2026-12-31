@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from "react";
 import { Link } from "react-router";
 import * as links from "../content/links";
-import { CONTACT_NAME, CONTACT_STOP, CONTACT_TEXT, HIDDEN_THINGS, PLACE_NAMES, type Project } from "./content/projects";
+import { CONTACT_STOP, CONTACT_TEXT, HIDDEN_THINGS, PLACE_NAMES, type Project } from "./content/projects";
 import styles from "./outside.module.css";
 import ToolLogo from "./ToolLogo";
 
@@ -112,7 +112,7 @@ export function ContactCard({ isBuilt }: { isBuilt: boolean }) {
     <Card
       stop={CONTACT_STOP}
       title={isBuilt ? "Let’s build it" : "Work with me"}
-      summary={isBuilt ? "The house is up, now it needs a team" : CONTACT_NAME}
+      summary={isBuilt ? "The house is up, now it needs a team" : "This lot is for what we build next"}
       body={CONTACT_TEXT}
     >
       <div className={styles.actions}>
