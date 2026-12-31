@@ -13,15 +13,6 @@
     0 1px 12px rgba(8, 28, 32, 0.9);
 }
 
-/* The scene can put a white sail or a cloud behind the words. */
-.header::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -22px -44px -26px;
-  background: linear-gradient(rgba(8, 28, 32, 0.6), rgba(8, 28, 32, 0.45) 60%, transparent);
-}
-
 .header nav {
   display: flex;
   gap: 28px;

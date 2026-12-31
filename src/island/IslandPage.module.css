@@ -73,6 +73,20 @@
   pointer-events: none;
 }
 
+/* The scene can put a white sail or a cloud behind the links at the top. */
+.outside::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 140px;
+  background: linear-gradient(
+    rgba(8, 28, 32, 0.5),
+    rgba(8, 28, 32, 0.38) 35%,
+    rgba(8, 28, 32, 0.12) 70%,
+    transparent
+  );
+}
+
 .outside[inert] {
   visibility: hidden;
 }
