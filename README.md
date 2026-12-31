@@ -1,20 +1,24 @@
 # Portfolio
 
-The portfolio of Dovid Majowka, made with [Next.js](https://nextjs.org/) and CSS modules.
+The portfolio of Dovid Majowka: an island to walk around, and a simple version of the same work. Made with
+[React](https://react.dev/), TypeScript, [Vite](https://vite.dev/) and [three.js](https://threejs.org/).
+[React Router](https://reactrouter.com/) writes every page to an HTML file at build time.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run lint
+npm test
+npm run build      # build/client holds the finished site
+npm run preview
 ```
 
-Then open http://localhost:3000.
+- `src/routes/`: the pages `/` (the island), `/simple`, `/storefront` and `/trusstor`
+- `src/island/`: the island's page, and its 3D scene in `scene/`
+- `src/components/`: the parts the other pages share
+- `src/content/`: words, links, pictures and sample data
+- `src/styles/`: the stylesheets of the other pages
 
-- `pages/`: the home page, `/storefront` and `/trusstor`
-- `components/`: the parts they share
-- `content/`: links, stores and the data of the Trusstor sample
-- `styles/`: one stylesheet per page or component
-
-Search engines may list every page.
-
-The clothing photos and the building site are CC0 photos from [StockSnap](https://stocksnap.io/). The fonts, Newsreader
-and Hanken Grotesk, are under the SIL Open Font License.
+The clothing photos and the building site are CC0 photos from [StockSnap](https://stocksnap.io/). The fonts, Gabarito,
+Newsreader and Hanken Grotesk, are under the SIL Open Font License.
