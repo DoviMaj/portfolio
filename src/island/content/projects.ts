@@ -259,7 +259,6 @@ export const PROJECTS: readonly Project[] = [
     name: "The Odin Project",
     summary: "A free course that taught me to code",
     body: "I stayed to help improve it, and 50 of my pull requests were merged. The ship carries a shield for each.",
-    link: { label: "See all 50 on GitHub", href: links.ODIN_PULL_REQUESTS },
     demoText:
       "I learned to code with this free course, then helped improve it. Every square is a pull request that got merged.",
     screen: { background: "#2A1F08", color: "#FFF3D1" },

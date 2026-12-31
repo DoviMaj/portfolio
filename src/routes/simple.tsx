@@ -130,13 +130,9 @@ function OdinProject() {
     <Card
       className={styles.odin}
       title="The Odin Project"
-      href={links.ODIN_PULL_REQUESTS}
       text="50 pull requests to a free coding course."
     >
       <PullRequestBlocks />
-      <CardActions>
-        <a href={links.ODIN_PULL_REQUESTS}>See all 50 on GitHub</a>
-      </CardActions>
     </Card>
   );
 }
