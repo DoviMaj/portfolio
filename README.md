@@ -23,5 +23,7 @@ npm run preview
 While the island loads, the page shows a picture of its start: `src/images/island-portrait.webp` and
 `island-landscape.webp`. Take them again, without the text, when the start of the island changes.
 
+`public/share.jpg` (1200 × 630) is the picture that a shared link shows.
+
 The clothing photos and the building site are CC0 photos from [StockSnap](https://stocksnap.io/). The fonts, Gabarito,
 Newsreader and Hanken Grotesk, are under the SIL Open Font License.

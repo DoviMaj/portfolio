@@ -2,7 +2,15 @@ import type { MetaDescriptor } from "react-router";
 
 const SITE = "https://portfolio-dovimaj.vercel.app";
 const HOME_TITLE = "Dovid Majowka, full-stack engineer";
-const DESCRIPTION = "Dovid Majowka’s work: Tabrow, learnctl, and Agentic Storefront at Swap Commerce.";
+const DESCRIPTION =
+  "I build AI products. See Tabrow, learnctl, and the Agentic Storefront I worked on at Swap Commerce.";
+/** What a shared link shows. Chat apps want a full address, and a picture of this size. */
+const SHARE_PICTURE = {
+  url: `${SITE}/share.jpg`,
+  width: "1200",
+  height: "630",
+  alt: "Dovid Majowka, full-stack engineer: a small figure of Dovid on an island, in front of a control tower",
+};
 
 export function pageMeta(path: string, title: string = HOME_TITLE): MetaDescriptor[] {
   return [
@@ -12,7 +20,13 @@ export function pageMeta(path: string, title: string = HOME_TITLE): MetaDescript
     { property: "og:title", content: title },
     { property: "og:description", content: DESCRIPTION },
     { property: "og:url", content: SITE + path },
-    { name: "twitter:card", content: "summary" },
+    { property: "og:site_name", content: "Dovid Majowka" },
+    { property: "og:image", content: SHARE_PICTURE.url },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:width", content: SHARE_PICTURE.width },
+    { property: "og:image:height", content: SHARE_PICTURE.height },
+    { property: "og:image:alt", content: SHARE_PICTURE.alt },
+    { name: "twitter:card", content: "summary_large_image" },
     { tagName: "link", rel: "canonical", href: SITE + path },
   ];
 }
