@@ -1,6 +1,8 @@
 import type { ReactNode, Ref } from "react";
 import { Link } from "react-router";
+import RoleLabel from "../components/RoleLabel";
 import * as links from "../content/links";
+import type { Role } from "../content/roles";
 import { CONTACT_STOP, CONTACT_SUMMARY, CONTACT_TEXT, HIDDEN_THINGS, PLACE_NAMES, type Project } from "./content/projects";
 import styles from "./outside.module.css";
 import ToolLogo from "./ToolLogo";
@@ -62,15 +64,17 @@ export function Signs({ onVisit }: { onVisit: (stop: number) => void }) {
 
 interface CardProps {
   stop: number;
+  role?: Role;
   title: string;
   summary: string;
   body: string;
   children: ReactNode;
 }
 
-function Card({ stop, title, summary, body, children }: CardProps) {
+function Card({ stop, role, title, summary, body, children }: CardProps) {
   return (
     <article className={styles.card} data-card={stop}>
+      {role && <RoleLabel role={role} />}
       <h2>{title}</h2>
       <p className={styles.summary}>{summary}</p>
       <p className={styles.body}>{body}</p>
@@ -89,9 +93,9 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, stop, onEnter }: ProjectCardProps) {
-  const { name, summary, body, tools, link } = project;
+  const { name, role, summary, body, tools, link } = project;
   return (
-    <Card stop={stop} title={name} summary={summary} body={body}>
+    <Card stop={stop} role={role} title={name} summary={summary} body={body}>
       <ul className={styles.tools} aria-label="Built with">
         {tools.map(({ tool }) => (
           <li key={tool.name}>

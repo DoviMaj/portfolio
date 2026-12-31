@@ -11,6 +11,7 @@ import TopBar from "../components/TopBar";
 import * as links from "../content/links";
 import { pageMeta } from "../content/pageMeta";
 import { learnctlPath, tabrowInbox } from "../content/pictures";
+import { CONTRIBUTION, OWN_OPEN_SOURCE, OWN_PRODUCT, SWAP_JOB, TRUSSTOR_JOB } from "../content/roles";
 import styles from "../styles/Home.module.css";
 
 const headline = "I work on AI products for people who shop, learn and write code.";
@@ -57,6 +58,7 @@ function Tabrow() {
   return (
     <Card
       className={styles.tabrow}
+      role={OWN_PRODUCT}
       title="Tabrow"
       href={links.TABROW}
       text="One inbox for Claude Code, Codex, OpenCode and Antigravity, on your Mac, with iPhone coming soon. When an agent gets stuck, it comes to you."
@@ -75,6 +77,7 @@ function Storefront() {
   return (
     <Card
       className={styles.storefront}
+      role={SWAP_JOB}
       title="Agentic Storefront"
       href={links.STOREFRONT_PAGE}
       text="Swap Commerce’s shopping assistant, live in 52 brands’ online stores. I led a squad of engineers on it."
@@ -92,6 +95,7 @@ function Learnctl() {
   return (
     <Card
       className={styles.learnctl}
+      role={OWN_OPEN_SOURCE}
       title="learnctl"
       href={links.LEARNCTL}
       text="Five-minute lessons for developers, read aloud, with animations of real systems."
@@ -114,6 +118,7 @@ function Trusstor() {
   return (
     <Card
       className={styles.trusstor}
+      role={TRUSSTOR_JOB}
       title="Trusstor"
       href={links.TRUSSTOR_PAGE}
       text="Sensors show builders what happens on site. I led the redesign of the whole app and made it work on phones."
@@ -129,6 +134,7 @@ function OdinProject() {
   return (
     <Card
       className={styles.odin}
+      role={CONTRIBUTION}
       title="The Odin Project"
       text="50 pull requests to a free coding course."
     >

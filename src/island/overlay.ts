@@ -10,6 +10,9 @@ const LOW_SCREEN = { height: 540, header: 50, navigation: 66 };
 const BUBBLE = { halfWidth: 130, height: 210, gap: 14 };
 const HALL_OUT_OF_SIGHT = 0.97;
 
+/** A name fades out before it gets behind the links at the top. */
+const NAME = { height: 44, lowestLink: 66, lowestLinkOnLowScreen: 50, fadeOver: 14 };
+
 type Elements = Map<number, HTMLElement>;
 
 /**
@@ -47,6 +50,13 @@ export function createOverlay(root: HTMLElement) {
     element.style.opacity = opacity.toFixed(3);
   }
 
+  /** 0 for something behind the links at the top, 1 for something clear of them. */
+  function shareBelowLinks(top: number) {
+    const isLow = (sizes.get(root)?.height ?? Infinity) <= LOW_SCREEN.height;
+    const lowestLink = isLow ? NAME.lowestLinkOnLowScreen : NAME.lowestLink;
+    return Math.max(0, Math.min(1, (top - lowestLink) / NAME.fadeOver));
+  }
+
   function moveCard(card: HTMLElement, { cardX, cardY, cardOpacity, isPortrait }: SignPlacement) {
     fade(card, cardOpacity);
     // On a tall screen the styles put the card at the bottom.
@@ -76,7 +86,7 @@ export function createOverlay(root: HTMLElement) {
     moveSign(stop: number, placement: SignPlacement) {
       const name = names.get(stop);
       if (name) {
-        fade(name, placement.nameOpacity);
+        fade(name, placement.nameOpacity * shareBelowLinks(placement.nameY - NAME.height));
         name.style.transform = `translate(${placement.nameX.toFixed(1)}px, ${placement.nameY.toFixed(1)}px)`;
       }
       const card = cards.get(stop);

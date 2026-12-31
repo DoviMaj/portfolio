@@ -1,21 +1,23 @@
 import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
 import Photo from "../../components/Photo";
+import RoleLabel from "../../components/RoleLabel";
 import ToolLogo from "../ToolLogo";
+import type { Role } from "../../content/roles";
 import { PROJECTS, type Project } from "../content/projects";
-import InboxDemo from "./InboxDemo";
-import OutfitDemo from "./OutfitDemo";
 import PullRequestsDemo from "./PullRequestsDemo";
 import QueueDemo from "./QueueDemo";
+import RealProduct from "./RealProduct";
 import SensorsDemo from "./SensorsDemo";
 import SkillsDemo from "./SkillsDemo";
 import styles from "./Room.module.css";
 
-const HALL_NAMES = ["Try it", "How it’s built", "The hard parts"];
+const FIRST_HALL = { demo: "Try it", product: "See it" };
+const OTHER_HALLS = ["How it’s built", "The hard parts"];
 
-/** In the order of PROJECTS. */
-const DEMOS: readonly ComponentType[] = [
-  InboxDemo,
-  OutfitDemo,
+/** In the order of PROJECTS. Without a demo, the first hall shows the real product. */
+const DEMOS: readonly (ComponentType | null)[] = [
+  null,
+  null,
   QueueDemo,
   SkillsDemo,
   SensorsDemo,
@@ -39,8 +41,9 @@ export default function Room({ projectNumber, hall, isTouch, collectHall, onWalk
 
   useEffect(() => backButton.current?.focus({ preventScroll: true }), []);
 
-  if (!project || !Demo) return null;
-  const isLastHall = hall === HALL_NAMES.length - 1;
+  if (!project) return null;
+  const hallNames = [Demo ? FIRST_HALL.demo : FIRST_HALL.product, ...OTHER_HALLS];
+  const isLastHall = hall === hallNames.length - 1;
 
   return (
     <div className={styles.room} role="dialog" aria-modal="true" aria-label={project.name}>
@@ -52,7 +55,7 @@ export default function Room({ projectNumber, hall, isTouch, collectHall, onWalk
           Back outside
         </button>
         <div className={styles.halls} role="group" aria-label="Walk to">
-          {HALL_NAMES.map((name, index) => (
+          {hallNames.map((name, index) => (
             <button key={name} aria-pressed={index === hall} onClick={() => onWalkTo(index)}>
               {name}
             </button>
@@ -65,13 +68,21 @@ export default function Room({ projectNumber, hall, isTouch, collectHall, onWalk
         )}
       </div>
       <div className={styles.stage}>
-        <Hall ref={(element) => collectHall(0, element)} title={project.name} text={project.demoText}>
-          <section className={styles.screen} style={project.screen} aria-label="Demo">
-            <Demo />
-          </section>
+        <Hall ref={(element) => collectHall(0, element)} role={project.role} title={project.name} text={project.demoText}>
+          {Demo ? (
+            <section className={styles.screen} style={project.screen} aria-label="Demo">
+              <Demo />
+            </section>
+          ) : (
+            project.screenshot && (
+              <section className={`${styles.screen} ${styles.product}`} style={project.screen} aria-label="The real product">
+                <RealProduct screenshot={project.screenshot} link={project.link} />
+              </section>
+            )
+          )}
         </Hall>
         <Hall ref={(element) => collectHall(1, element)} title="How it’s built" text={project.builtText}>
-          <HowItIsBuilt project={project} />
+          <HowItIsBuilt project={project} hasScreenshot={Demo !== null} />
         </Hall>
         <Hall ref={(element) => collectHall(2, element)} title="The hard parts" text={project.hardText}>
           <HardParts project={project} />
@@ -86,15 +97,17 @@ export default function Room({ projectNumber, hall, isTouch, collectHall, onWalk
 
 interface HallProps {
   ref: (element: HTMLElement | null) => void;
+  role?: Role;
   title: string;
   text: string;
   children: ReactNode;
 }
 
-function Hall({ ref, title, text, children }: HallProps) {
+function Hall({ ref, role, title, text, children }: HallProps) {
   return (
     <div ref={ref} className={styles.hall}>
       <section className={styles.words}>
+        {role && <RoleLabel role={role} />}
         <h2>{title}</h2>
         <p>{text}</p>
       </section>
@@ -103,7 +116,15 @@ function Hall({ ref, title, text, children }: HallProps) {
   );
 }
 
-function HowItIsBuilt({ project: { steps, tools, screenshot } }: { project: Project }) {
+interface HowItIsBuiltProps {
+  project: Project;
+  /** False where the first hall already shows it. */
+  hasScreenshot: boolean;
+}
+
+function HowItIsBuilt({ project, hasScreenshot }: HowItIsBuiltProps) {
+  const { steps, tools } = project;
+  const screenshot = hasScreenshot ? project.screenshot : undefined;
   const List = steps.isInOrder ? "ol" : "ul";
   return (
     <section className={`${styles.sheet} ${screenshot ? styles.withScreenshot : ""}`} aria-label={steps.title}>

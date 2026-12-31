@@ -1,0 +1,26 @@
+/* Twice, so that it wins over the paragraphs of the card it is in. */
+.label.label {
+  width: fit-content;
+  max-width: none;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.own.own {
+  background: #ffd36b;
+  color: #17322f;
+}
+
+.job.job {
+  background: #1f4e8c;
+  color: #fff;
+}
+
+.contribution.contribution {
+  background: #1d6b4a;
+  color: #fff;
+}

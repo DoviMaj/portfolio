@@ -1,0 +1,55 @@
+.product {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.picture {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+
+.picture img {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.product figcaption {
+  padding: 12px 20px 14px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.product figcaption a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* A phone shows the part that matters, large enough to read. */
+@media (max-aspect-ratio: 1/1) {
+  .picture img {
+    object-position: var(--focus, left) top;
+  }
+
+  .product figcaption {
+    padding: 10px 14px 12px;
+    font-size: 15px;
+  }
+}
+
+/* A phone held sideways: the picture keeps its shape, and the panel scrolls. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .product,
+  .picture {
+    flex: none;
+  }
+
+  .picture img {
+    height: auto;
+  }
+}

@@ -1,5 +1,14 @@
 import * as links from "../../content/links";
 import { manorsStore, moreWorkers, tabrowInbox, type Picture } from "../../content/pictures";
+import { picturedStores, type Store } from "../../content/storefront";
+import {
+  CONTRIBUTION,
+  OWN_OPEN_SOURCE,
+  OWN_PRODUCT,
+  SWAP_JOB,
+  TRUSSTOR_JOB,
+  type Role,
+} from "../../content/roles";
 import * as tools from "./tools";
 import type { Tool } from "./tools";
 
@@ -21,8 +30,18 @@ export interface UsedTool {
   usedFor: string;
 }
 
+export interface Screenshot {
+  picture: Picture;
+  alt: string;
+  caption: string;
+  /** Where the part that matters is, from left to right. A phone shows only that part. */
+  focus?: string;
+  alsoAt?: readonly Store[];
+}
+
 export interface Project {
   name: string;
+  role: Role;
   summary: string;
   body: string;
   link?: { label: string; href: string };
@@ -30,7 +49,7 @@ export interface Project {
   screen: { background: string; color: string };
   builtText: string;
   /** The real product, where there is a picture that may be shown. */
-  screenshot?: { picture: Picture; alt: string; caption: string };
+  screenshot?: Screenshot;
   tools: UsedTool[];
   steps: { title: string; isInOrder: boolean; items: Step[] };
   hardText: string;
@@ -40,16 +59,18 @@ export interface Project {
 export const PROJECTS: readonly Project[] = [
   {
     name: "Tabrow",
+    role: OWN_PRODUCT,
     summary: "A Mac app for coding agents, iPhone coming soon",
     body: "One inbox for Claude Code, Codex, OpenCode and Antigravity. When an agent gets stuck, it comes to you.",
     link: { label: "Open tabrow.dev", href: links.TABROW },
-    demoText: "Your coding agents all report to one inbox. Two of them are stuck right now. Pick one and answer it.",
+    demoText: "Your coding agents all report to one inbox. This one wants to run a command, and your answer is one click.",
     screen: { background: "#141D57", color: "#FFFFFF" },
     builtText: "A Mac app, an iPhone app on the way, and a small relay between them.",
     screenshot: {
       picture: tabrowInbox,
       alt: "Tabrow’s inbox: a list of agents, and one that asks to run a command",
       caption: "The real app, with example agents.",
+      focus: "55%",
     },
     tools: [
       { tool: tools.electron, usedFor: "The Mac app" },
@@ -90,16 +111,19 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "Agentic Storefront",
+    role: SWAP_JOB,
     summary: "An AI shopping assistant",
     body: "Swap Commerce’s product: shoppers chat, and it styles them. It’s live in 52 brands’ online stores. I led a squad of engineers on it.",
     link: { label: "See it at Manors", href: "https://ai.manorsgolf.com" },
-    demoText: "Shoppers say what they need in their own words, and the assistant puts an outfit together. Ask it for something.",
+    demoText: "Shoppers say what they need in their own words, and the assistant finds the products and puts an outfit together.",
     screen: { background: "#FFF7F6", color: "#3B0A19" },
     builtText: "It also talks out loud and lets shoppers try clothes on virtually.",
     screenshot: {
       picture: manorsStore,
       alt: "The Manors store: products on the left, the shopping assistant on the right",
-      caption: "Live at Manors, a golf brand. The assistant is on the right.",
+      caption: "Live at Manors, a golf brand, with the assistant on the right.",
+      focus: "right",
+      alsoAt: picturedStores,
     },
     tools: [
       { tool: tools.react, usedFor: "The chat and shop screens" },
@@ -139,6 +163,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "learnctl",
+    role: OWN_OPEN_SOURCE,
     summary: "Five-minute lessons for developers",
     body: "60 lessons online, each read aloud, with animations of real systems. A new version in React, with 125, is on the way.",
     link: { label: "Open learnctl", href: links.LEARNCTL },
@@ -189,6 +214,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "Seven skills",
+    role: OWN_OPEN_SOURCE,
     summary: "Open-source tools for Claude Code",
     body: "One roof each. They carry a ticket all the way to a merged pull request.",
     link: { label: "Get the code", href: links.SKILLS },
@@ -231,6 +257,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "Trusstor",
+    role: TRUSSTOR_JOB,
     summary: "A live view of building sites",
     body: "Sensors show builders who and what is where. I led the redesign of the whole app and made it work on phones.",
     link: { label: "Trusstor on LinkedIn", href: links.TRUSSTOR_LINKEDIN },
@@ -275,6 +302,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "The Odin Project",
+    role: CONTRIBUTION,
     summary: "A free course that taught me to code",
     body: "I stayed to help improve it, and 50 of my pull requests were merged. The ship carries a shield for each.",
     demoText:
